@@ -20,89 +20,60 @@ body {
   font-family: Arial, sans-serif;
   color: white;
   background: linear-gradient(125deg,
-    #10002b, #240046, #00509d, #7209b7);
+    #14002e, #512da8, #0077b6, #a21caf);
   background-size: 400% 400%;
-  animation: gradient 10s ease infinite;
+  animation: gradient 12s ease infinite;
   overflow-x: hidden;
+  transition: background 1s;
 }
 
 @keyframes gradient {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-.orb {
-  position: fixed;
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  filter: blur(65px);
-  opacity: .5;
-  pointer-events: none;
-  animation: float 6s ease-in-out infinite alternate;
-}
-
-.orb1 {
-  background: #ff0080;
-  top: 0;
-  left: 0;
-}
-
-.orb2 {
-  background: #00eaff;
-  bottom: 0;
-  right: 0;
-  animation-delay: 2s;
-}
-
-@keyframes float {
-  to { transform: translate(60px, 40px); }
+  0%,100% {background-position:0% 50%}
+  50% {background-position:100% 50%}
 }
 
 .card {
-  position: relative;
   width: 92%;
   max-width: 440px;
-  padding: 32px 24px;
-  border: 1px solid #ffffff35;
+  padding: 30px 22px;
   border-radius: 30px;
-  background: #ffffff12;
-  backdrop-filter: blur(22px);
-  box-shadow: 0 20px 80px #00000055;
+  background: #ffffff13;
+  border: 1px solid #ffffff35;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 70px #0005;
   text-align: center;
   animation: appear .5s ease;
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: scale(.92); }
-  to { opacity: 1; transform: scale(1); }
+  from {opacity:0; transform:scale(.94)}
+  to {opacity:1; transform:scale(1)}
 }
 
 .emoji {
-  font-size: 76px;
-  animation: bounce 2s infinite;
+  font-size: 75px;
+  animation: float 2s ease-in-out infinite;
 }
 
-@keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+@keyframes float {
+  50% {transform:translateY(-9px)}
 }
 
 h1 {
-  font-size: 29px;
+  font-size: 28px;
   line-height: 1.2;
 }
 
 p {
-  color: #e3d9ff;
   line-height: 1.6;
+  color: #ded8ef;
 }
 
 button {
   width: 100%;
-  border: 0;
   padding: 17px;
   margin-top: 12px;
+  border: none;
   border-radius: 16px;
   background: linear-gradient(100deg,
     #7c3aed, #ec4899);
@@ -111,27 +82,31 @@ button {
   font-weight: bold;
   cursor: pointer;
   transition: .2s;
-  box-shadow: 0 5px 25px #ec489940;
-}
-
-button:hover {
-  transform: scale(1.03);
 }
 
 button:active {
   transform: scale(.96);
 }
 
+button:disabled {
+  opacity: .6;
+}
+
 .secondary {
-  background: #ffffff18;
+  background: #ffffff15;
   border: 1px solid #ffffff30;
-  box-shadow: none;
+}
+
+.small {
+  font-size: 12px;
+  opacity: .7;
+  margin: 15px 0;
 }
 
 .progress {
-  height: 8px;
-  border-radius: 20px;
+  height: 7px;
   background: #ffffff20;
+  border-radius: 20px;
   overflow: hidden;
   margin: 20px 0;
 }
@@ -140,79 +115,119 @@ button:active {
   height: 100%;
   background: linear-gradient(90deg,
     #00eaff, #ff0080);
-  border-radius: 20px;
-  transition: width .4s;
-}
-
-.small {
-  font-size: 12px;
-  opacity: .65;
-  margin-top: 20px;
+  transition: width .3s;
 }
 
 .comment {
-  min-height: 28px;
   color: #ffe66d;
+  min-height: 25px;
   font-size: 14px;
 }
 
-.terminal {
-  background: #030b08;
-  border: 1px solid #00ff8860;
-  border-radius: 14px;
-  padding: 16px;
-  text-align: left;
-  font-family: monospace;
-  font-size: 12px;
-  color: #00ff88;
-  line-height: 1.9;
-  min-height: 180px;
+/* ЧЕРНЫЙ ЭКРАН */
+
+body.dark {
+  background: #000;
+  animation: none;
+}
+
+body.dark .card {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.warning {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 25px;
+  color: #ff2038;
+  animation: pulse 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px #ff003366);
+}
+
+@keyframes pulse {
+  0%,100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: .45;
+    transform: scale(.94);
+  }
 }
 
 .danger {
-  color: #ff4567;
-  text-shadow: 0 0 15px #ff003377;
-  animation: shake .5s ease;
+  color: #ff2038;
+  text-shadow: 0 0 22px #ff003366;
+  letter-spacing: 2px;
 }
 
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-6px); }
-  75% { transform: translateX(6px); }
+.system {
+  color: #ff2038;
+  font-family: monospace;
+  letter-spacing: 4px;
+  font-size: 12px;
 }
 
-body.hacked {
-  background: linear-gradient(135deg,
-    #080808, #300008, #110000);
+.terminal {
+  margin-top: 25px;
+  background: #030805;
+  border: 1px solid #123b25;
+  border-radius: 12px;
+  padding: 15px;
+  min-height: 180px;
+  text-align: left;
+  font: 12px/1.9 monospace;
+  color: #00ff88;
+  overflow-wrap: anywhere;
+}
+
+.dark .bar {
+  background: #ff2038;
+  box-shadow: 0 0 15px #ff2038;
+}
+
+.percent {
+  color: #ff2038;
+  font: bold 30px monospace;
+}
+
+.exit {
+  background: transparent;
+  color: #999;
+  font-size: 12px;
+  font-weight: normal;
+}
+
+.red {
+  background: #b90025;
 }
 
 .confetti {
   position: fixed;
   top: -20px;
-  pointer-events: none;
   z-index: 999;
+  pointer-events: none;
   animation: fall linear forwards;
 }
 
 @keyframes fall {
   to {
-    transform: translateY(110vh) rotate(720deg);
-    opacity: .3;
+    transform: translateY(115vh)
+      rotate(720deg);
+    opacity: .2;
   }
-}
-
-.exit {
-  background: transparent;
-  box-shadow: none;
-  font-size: 12px;
-  opacity: .7;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
     transition: none !important;
+  }
+  .confetti {
+    display: none;
   }
 }
 </style>
@@ -220,75 +235,39 @@ body.hacked {
 
 <body>
 
-<div class="orb orb1"></div>
-<div class="orb orb2"></div>
-
 <main class="card" id="app"></main>
 
 <script>
 const app = document.getElementById("app");
 
 let current = 0;
+let timer;
+let audio;
 let busy = false;
-let timer = null;
-let dodged = false;
-let audio = null;
 
 const questions = [
-  {
-    title: "Ты считаешь себя умным человеком?",
-    emoji: "🧠",
-    answers: [
-      "Конечно, я гений",
-      "Иногда бывает",
-      "Следующий вопрос"
-    ]
-  },
-  {
-    title: "Что ты делаешь ночью?",
-    emoji: "🌙",
-    answers: [
-      "Сплю как нормальный человек",
-      "Сижу в TikTok",
-      "Проверяю холодильник"
-    ]
-  },
-  {
-    title: "Ты доверяешь незнакомым сайтам?",
-    emoji: "🤔",
-    answers: [
-      "Конечно",
-      "Нет, никогда",
-      "А зачем спрашиваете?"
-    ]
-  },
-  {
-    title: "У тебя есть секреты?",
-    emoji: "🤫",
-    answers: [
-      "Очень много",
-      "Я святой человек",
-      "Это конфиденциально"
-    ]
-  },
-  {
-    title: "Ты уверен, что контролируешь ситуацию?",
-    emoji: "😎",
-    answers: [
-      "На все 100%",
-      "Уже не очень",
-      "Мне становится страшно"
-    ]
-  }
+  ["🧠", "Ты считаешь себя умным?",
+    ["Конечно", "Иногда", "Без комментариев"]],
+
+  ["🌙", "Что ты обычно делаешь ночью?",
+    ["Сплю", "Сижу в TikTok", "Ем"]],
+
+  ["🤔", "Ты доверяешь своей интуиции?",
+    ["Всегда", "Иногда", "Никогда"]],
+
+  ["🤫", "Ты умеешь хранить секреты?",
+    ["Да", "Нет", "Смотря какие"]],
+
+  ["😎", "Ты уверен в своих ответах?",
+    ["На 100%", "Не совсем", "Наверное"]]
 ];
 
 const comments = [
-  "Интересно... очень интересно 👀",
-  "Так и запишем 😂",
-  "Подозрительно...",
-  "Наш хомяк удивлён 🐹",
-  "Ты точно уверен?",
-  "Идеальный кандидат 😈"
+  "Интересный ответ...",
+  "Отлично!",
+  "Так отвечают не все.",
+  "Продолжаем...",
+  "Очень необычно!"
 ];
 
 function sound(freq = 440, duration = .12) {
@@ -309,7 +288,7 @@ function sound(freq = 440, duration = .12) {
     osc.frequency.value = freq;
 
     gain.gain.setValueAtTime(
-      .035, audio.currentTime
+      .025, audio.currentTime
     );
 
     gain.gain.exponentialRampToValueAtTime(
@@ -321,302 +300,303 @@ function sound(freq = 440, duration = .12) {
 
     osc.start();
     osc.stop(audio.currentTime + duration);
-  } catch (e) {}
+  } catch(e) {}
 }
 
-function stopTimer() {
+function stop() {
   clearTimeout(timer);
-  timer = null;
+}
+
+function warningIcon() {
+  return `
+    <svg class="warning"
+      viewBox="0 0 100 100">
+      <path d="M50 8 L94 88 H6 Z"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="6"
+        stroke-linejoin="round"/>
+      <path d="M50 32 V57"
+        stroke="currentColor"
+        stroke-width="8"
+        stroke-linecap="round"/>
+      <circle cx="50" cy="72"
+        r="4" fill="currentColor"/>
+    </svg>
+  `;
 }
 
 function home() {
-  stopTimer();
+  stop();
   current = 0;
   busy = false;
-  dodged = false;
 
-  document.body.classList.remove("hacked");
+  document.body.classList.remove("dark");
   document.title = "Тест личности";
 
   app.innerHTML = `
     <div class="emoji">🧠</div>
     <h1>Насколько хорошо ты знаешь себя?</h1>
-    <p>
-      Пройди короткий тест и узнай,
-      какой у тебя тип личности.
-    </p>
+    <p>Пройди небольшой тест и узнай
+    больше о своей личности.</p>
+
     <button onclick="start()">
       Начать тест ✨
     </button>
+
     <div class="small">
-      5 вопросов · 30 секунд · Развлечение
+      5 вопросов · Развлечение
     </div>
   `;
 }
 
 function start() {
   sound(600);
-  current = 0;
-  showQuestion();
+  question();
 }
 
-function showQuestion() {
+function question() {
   busy = false;
-
   const q = questions[current];
 
   app.innerHTML = `
     <div class="small">
-      Вопрос ${current + 1} из ${questions.length}
+      Вопрос ${current + 1} из 5
     </div>
 
     <div class="progress">
-      <div class="bar" style="
-        width:${(current + 1) /
-        questions.length * 100}%">
+      <div class="bar"
+        style="width:${(current + 1)*20}%">
       </div>
     </div>
 
-    <div class="emoji">${q.emoji}</div>
+    <div class="emoji">${q[0]}</div>
+    <h1>${q[1]}</h1>
 
-    <h1>${q.title}</h1>
-
-    ${q.answers.map(answer => `
+    ${q[2].map(a => `
       <button class="secondary"
-        onclick="nextQuestion()">
-        ${answer}
-      </button>
+        onclick="next()">${a}</button>
     `).join("")}
 
-    <p class="comment" id="comment"></p>
+    <div class="comment" id="comment"></div>
   `;
 }
 
-function nextQuestion() {
+function next() {
   if (busy) return;
 
   busy = true;
-  sound(550 + current * 80);
-
-  document.getElementById("comment")
-    .textContent = comments[
-      Math.floor(Math.random() * comments.length)
-    ];
+  sound(500 + current * 60);
 
   app.querySelectorAll("button")
     .forEach(b => b.disabled = true);
+
+  document.getElementById("comment")
+    .textContent = comments[current];
 
   timer = setTimeout(() => {
     current++;
 
     if (current < questions.length) {
-      showQuestion();
+      question();
     } else {
-      loading();
+      blackout();
     }
   }, 650);
 }
 
-function loading() {
+/* ПЕРЕХОД В ЧЕРНЫЙ ЭКРАН */
+
+function blackout() {
+  document.body.classList.add("dark");
+
   app.innerHTML = `
-    <div class="emoji">🤖</div>
-    <h1>Анализируем ответы...</h1>
-    <p>Наш искусственный хомяк работает.</p>
-
-    <div class="progress">
-      <div class="bar" id="loadingBar"
-        style="width:0%">
-      </div>
-    </div>
-
-    <h2 id="percent">0%</h2>
+    <button class="exit" onclick="reveal()">
+      Завершить
+    </button>
   `;
 
+  timer = setTimeout(alertScreen, 1800);
+}
+
+function alertScreen() {
+  sound(160, .5);
+
+  app.innerHTML = `
+    <div class="system">SYSTEM ALERT</div>
+
+    ${warningIcon()}
+
+    <h1 class="danger">ВЫ ВЗЛОМАНЫ</h1>
+
+    <p>Обнаружена неизвестная операция</p>
+
+    <div class="small">
+      Демонстрационная симуляция
+    </div>
+
+    <button class="exit" onclick="reveal()">
+      Завершить
+    </button>
+  `;
+
+  timer = setTimeout(scan, 3000);
+}
+
+/* МЕДЛЕННАЯ ВИРТУАЛЬНАЯ ЗАГРУЗКА */
+
+function scan() {
+  app.innerHTML = `
+    <div class="system">SYSTEM PROCESS</div>
+
+    ${warningIcon()}
+
+    <h1 class="danger">ОБРАБОТКА</h1>
+
+    <div class="terminal" id="terminal"></div>
+
+    <div class="progress">
+      <div class="bar" id="bar"
+        style="width:0%"></div>
+    </div>
+
+    <div class="percent" id="percent">0%</div>
+
+    <div class="small">
+      Демонстрационные данные
+    </div>
+
+    <button class="exit" onclick="reveal()">
+      Завершить
+    </button>
+  `;
+
+  const lines = [
+    "[OK] Initializing environment...",
+    "[OK] Virtual connection established",
+    "[OK] Checking test packages...",
+    "[OK] Processing sample data...",
+    "[OK] Verifying virtual records...",
+    "[OK] Preparing final operation...",
+    "[!!] Awaiting confirmation..."
+  ];
+
   let n = 0;
+  let lineIndex = 0;
 
   function tick() {
-    n = Math.min(100, n + 4);
+    const bar = document.getElementById("bar");
+    const percent =
+      document.getElementById("percent");
 
-    document.getElementById("loadingBar")
-      .style.width = n + "%";
+    if (!bar || !percent) return;
 
-    document.getElementById("percent")
-      .textContent = n + "%";
+    n = Math.min(99, n + 1);
 
-    if (n === 100) {
-      timer = setTimeout(hack, 500);
+    bar.style.width = n + "%";
+    percent.textContent = n + "%";
+
+    if (n % 15 === 1 &&
+        lineIndex < lines.length) {
+
+      const line = document.createElement("div");
+
+      line.textContent = lines[lineIndex++];
+      document.getElementById("terminal")
+        .appendChild(line);
+
+      sound(400 + lineIndex * 50, .08);
+    }
+
+    if (n < 99) {
+      timer = setTimeout(tick,
+        130 + Math.random() * 100);
     } else {
-      timer = setTimeout(tick, 65);
+      timer = setTimeout(consent, 3000);
     }
   }
 
   tick();
 }
 
-function hack() {
-  document.body.classList.add("hacked");
-  sound(150, .4);
-
-  app.innerHTML = `
-    <div class="emoji">⚠️</div>
-    <h1 class="danger">ОШИБКА СИСТЕМЫ</h1>
-
-    <div class="terminal" id="terminal"></div>
-
-    <button class="exit" onclick="reveal()">
-      Завершить симуляцию
-    </button>
-  `;
-
-  const lines = [
-    "> Запуск симуляции PRANK.EXE...",
-    "> Подключение хомяка...",
-    "> Поиск секретных мемов...",
-    "> Анализ содержимого холодильника...",
-    "> Обнаружена любовь к TikTok...",
-    "> Загрузка виртуальных данных: 99%",
-    "> ОПЕРАЦИЯ ЗАВЕРШЕНА"
-  ];
-
-  let i = 0;
-
-  function printLine() {
-    const terminal =
-      document.getElementById("terminal");
-
-    if (!terminal) return;
-
-    const line = document.createElement("div");
-    line.textContent = lines[i];
-    terminal.appendChild(line);
-
-    sound(250 + i * 70, .07);
-    i++;
-
-    if (i < lines.length) {
-      timer = setTimeout(printLine, 380);
-    } else {
-      timer = setTimeout(consent, 700);
-    }
-  }
-
-  printLine();
-}
+/* ВОПРОС ДА ИЛИ НЕТ */
 
 function consent() {
+  sound(200, .3);
+
   app.innerHTML = `
-    <div class="emoji">😈</div>
+    <div class="system">SYSTEM ALERT</div>
 
-    <h1 class="danger">
-      ВЫ УСПЕШНО ВЗЛОМАНЫ!
-    </h1>
+    ${warningIcon()}
 
-    <p>
-      Спасибо за участие в нашем
-      очень подозрительном тесте.
-    </p>
+    <h1 class="danger">ОПЕРАЦИЯ ЗАВЕРШЕНА</h1>
 
-    <h3>
-      Вы согласны передать нам
-      все свои данные?
-    </h3>
+    <p>Спасибо за участие.</p>
 
-    <button onclick="reveal()">
+    <h2>Вы согласны передать все данные?</h2>
+
+    <button class="red" onclick="reveal()">
       ДА
     </button>
 
-    <button id="noButton"
-      class="secondary"
+    <button class="secondary"
       onclick="refuse()">
       НЕТ
     </button>
 
+    <div class="small">
+      Симуляция. Реальные данные не передаются.
+    </div>
+
     <button class="exit" onclick="reveal()">
-      Завершить симуляцию
+      Завершить
     </button>
   `;
-
-  const no = document.getElementById("noButton");
-
-  no.addEventListener("mouseenter", () => {
-    if (dodged) return;
-
-    dodged = true;
-    no.style.transform = "translateX(25px)";
-
-    timer = setTimeout(() => {
-      no.style.transform = "";
-    }, 350);
-  });
 }
 
 function refuse() {
-  stopTimer();
   sound(180, .3);
 
   app.innerHTML = `
     <div class="emoji">😈</div>
 
-    <h1 class="danger">
-      СУПЕР!
-    </h1>
+    <h1 class="danger">СУПЕР!</h1>
 
-    <p>
-      Мы знали, что ты выберешь «НЕТ».
-    </p>
+    <h2>Мы знали, что ты выберешь «НЕТ».</h2>
 
-    <h2>
-      Поэтому твои данные якобы
-      уже у нас! 😂
-    </h2>
+    <p>Поэтому твои виртуальные данные
+      якобы уже у нас!</p>
 
-    <button onclick="reveal()">
-      ЧТОООО?! 😳
+    <button class="red" onclick="reveal()">
+      ЧТООО?! 😳
     </button>
-
-    <div class="small">
-      Раскрытие шутки через 3 секунды...
-    </div>
   `;
 
-  timer = setTimeout(reveal, 3000);
+  timer = setTimeout(reveal, 2500);
 }
 
+/* РАСКРЫТИЕ ШУТКИ */
+
 function reveal() {
-  stopTimer();
+  stop();
 
-  document.body.classList.remove("hacked");
-  document.title = "PRANK.EXE 😂";
+  document.body.classList.remove("dark");
+  document.title = "PRANK.EXE";
 
-  sound(750, .25);
-  confetti();
-
-  const endings = [
-    "Тебя официально подкололи!",
-    "Хакер оказался хомяком!",
-    "Твой холодильник в безопасности!",
-    "Уровень доверчивости: легендарный!"
-  ];
-
-  const ending = endings[
-    Math.floor(Math.random() * endings.length)
-  ];
+  sound(800, .3);
 
   app.innerHTML = `
     <div class="emoji">🤣</div>
 
     <h1>ЭТО БЫЛ ПРАНК!</h1>
 
-    <h3>${ending}</h3>
+    <h2>ПОПАЛСЯ! 😂</h2>
 
-    <p>
-      Расслабься! Никто тебя не взломал.
-      Сайт не получал доступ к твоим
-      фотографиям, контактам или файлам.
-      Ответы никуда не отправлялись.
-    </p>
+    <p>Никто тебя не взломал.
+    Никакие личные данные не собирались.
+    Можешь спокойно выдохнуть!</p>
 
-    <button onclick="sharePrank()">
+    <button onclick="share()">
       Подколоть друга 😈
     </button>
 
@@ -625,12 +605,14 @@ function reveal() {
       Пройти ещё раз
     </button>
 
-    <p id="shareStatus" class="comment"></p>
+    <p id="status"></p>
 
     <div class="small">
-      PRANK.EXE · Made for fun
+      PRANK.EXE · V2.0
     </div>
   `;
+
+  confetti();
 }
 
 function confetti() {
@@ -643,19 +625,18 @@ function confetti() {
     const c = document.createElement("div");
 
     c.className = "confetti";
-    c.style.left = Math.random() * 100 + "vw";
-    c.style.width = 5 + Math.random() * 9 + "px";
-    c.style.height = 8 + Math.random() * 10 + "px";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.width = "9px";
+    c.style.height = "13px";
 
-    c.style.background = colors[
-      Math.floor(Math.random() * colors.length)
-    ];
+    c.style.background =
+      colors[i % colors.length];
 
     c.style.animationDuration =
-      2 + Math.random() * 3 + "s";
+      2 + Math.random()*3 + "s";
 
     c.style.animationDelay =
-      Math.random() * .8 + "s";
+      Math.random()*.7 + "s";
 
     document.body.appendChild(c);
 
@@ -663,7 +644,7 @@ function confetti() {
   }
 }
 
-async function sharePrank() {
+async function share() {
   try {
     if (navigator.share) {
       await navigator.share({
@@ -676,17 +657,13 @@ async function sharePrank() {
         location.href
       );
 
-      document.getElementById("shareStatus")
-        .textContent = "Ссылка скопирована! 😈";
+      document.getElementById("status")
+        .textContent = "Ссылка скопирована!";
     }
-  } catch (e) {
-    document.getElementById("shareStatus")
-      .textContent = "Можешь скопировать ссылку из браузера.";
-  }
+  } catch(e) {}
 }
 
 home();
 </script>
-
 </body>
 </html>
