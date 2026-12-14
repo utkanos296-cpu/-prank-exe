@@ -1,0 +1,692 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест личности</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(125deg,
+    #10002b, #240046, #00509d, #7209b7);
+  background-size: 400% 400%;
+  animation: gradient 10s ease infinite;
+  overflow-x: hidden;
+}
+
+@keyframes gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.orb {
+  position: fixed;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  filter: blur(65px);
+  opacity: .5;
+  pointer-events: none;
+  animation: float 6s ease-in-out infinite alternate;
+}
+
+.orb1 {
+  background: #ff0080;
+  top: 0;
+  left: 0;
+}
+
+.orb2 {
+  background: #00eaff;
+  bottom: 0;
+  right: 0;
+  animation-delay: 2s;
+}
+
+@keyframes float {
+  to { transform: translate(60px, 40px); }
+}
+
+.card {
+  position: relative;
+  width: 92%;
+  max-width: 440px;
+  padding: 32px 24px;
+  border: 1px solid #ffffff35;
+  border-radius: 30px;
+  background: #ffffff12;
+  backdrop-filter: blur(22px);
+  box-shadow: 0 20px 80px #00000055;
+  text-align: center;
+  animation: appear .5s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.emoji {
+  font-size: 76px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+h1 {
+  font-size: 29px;
+  line-height: 1.2;
+}
+
+p {
+  color: #e3d9ff;
+  line-height: 1.6;
+}
+
+button {
+  width: 100%;
+  border: 0;
+  padding: 17px;
+  margin-top: 12px;
+  border-radius: 16px;
+  background: linear-gradient(100deg,
+    #7c3aed, #ec4899);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+  box-shadow: 0 5px 25px #ec489940;
+}
+
+button:hover {
+  transform: scale(1.03);
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.secondary {
+  background: #ffffff18;
+  border: 1px solid #ffffff30;
+  box-shadow: none;
+}
+
+.progress {
+  height: 8px;
+  border-radius: 20px;
+  background: #ffffff20;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.bar {
+  height: 100%;
+  background: linear-gradient(90deg,
+    #00eaff, #ff0080);
+  border-radius: 20px;
+  transition: width .4s;
+}
+
+.small {
+  font-size: 12px;
+  opacity: .65;
+  margin-top: 20px;
+}
+
+.comment {
+  min-height: 28px;
+  color: #ffe66d;
+  font-size: 14px;
+}
+
+.terminal {
+  background: #030b08;
+  border: 1px solid #00ff8860;
+  border-radius: 14px;
+  padding: 16px;
+  text-align: left;
+  font-family: monospace;
+  font-size: 12px;
+  color: #00ff88;
+  line-height: 1.9;
+  min-height: 180px;
+}
+
+.danger {
+  color: #ff4567;
+  text-shadow: 0 0 15px #ff003377;
+  animation: shake .5s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+body.hacked {
+  background: linear-gradient(135deg,
+    #080808, #300008, #110000);
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  pointer-events: none;
+  z-index: 999;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: .3;
+  }
+}
+
+.exit {
+  background: transparent;
+  box-shadow: none;
+  font-size: 12px;
+  opacity: .7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<main class="card" id="app"></main>
+
+<script>
+const app = document.getElementById("app");
+
+let current = 0;
+let busy = false;
+let timer = null;
+let dodged = false;
+let audio = null;
+
+const questions = [
+  {
+    title: "Ты считаешь себя умным человеком?",
+    emoji: "🧠",
+    answers: [
+      "Конечно, я гений",
+      "Иногда бывает",
+      "Следующий вопрос"
+    ]
+  },
+  {
+    title: "Что ты делаешь ночью?",
+    emoji: "🌙",
+    answers: [
+      "Сплю как нормальный человек",
+      "Сижу в TikTok",
+      "Проверяю холодильник"
+    ]
+  },
+  {
+    title: "Ты доверяешь незнакомым сайтам?",
+    emoji: "🤔",
+    answers: [
+      "Конечно",
+      "Нет, никогда",
+      "А зачем спрашиваете?"
+    ]
+  },
+  {
+    title: "У тебя есть секреты?",
+    emoji: "🤫",
+    answers: [
+      "Очень много",
+      "Я святой человек",
+      "Это конфиденциально"
+    ]
+  },
+  {
+    title: "Ты уверен, что контролируешь ситуацию?",
+    emoji: "😎",
+    answers: [
+      "На все 100%",
+      "Уже не очень",
+      "Мне становится страшно"
+    ]
+  }
+];
+
+const comments = [
+  "Интересно... очень интересно 👀",
+  "Так и запишем 😂",
+  "Подозрительно...",
+  "Наш хомяк удивлён 🐹",
+  "Ты точно уверен?",
+  "Идеальный кандидат 😈"
+];
+
+function sound(freq = 440, duration = .12) {
+  try {
+    const Audio = window.AudioContext ||
+      window.webkitAudioContext;
+
+    if (!audio) audio = new Audio();
+
+    if (audio.state === "suspended") {
+      audio.resume().catch(() => {});
+    }
+
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+
+    osc.type = "sine";
+    osc.frequency.value = freq;
+
+    gain.gain.setValueAtTime(
+      .035, audio.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      .001, audio.currentTime + duration
+    );
+
+    osc.connect(gain);
+    gain.connect(audio.destination);
+
+    osc.start();
+    osc.stop(audio.currentTime + duration);
+  } catch (e) {}
+}
+
+function stopTimer() {
+  clearTimeout(timer);
+  timer = null;
+}
+
+function home() {
+  stopTimer();
+  current = 0;
+  busy = false;
+  dodged = false;
+
+  document.body.classList.remove("hacked");
+  document.title = "Тест личности";
+
+  app.innerHTML = `
+    <div class="emoji">🧠</div>
+    <h1>Насколько хорошо ты знаешь себя?</h1>
+    <p>
+      Пройди короткий тест и узнай,
+      какой у тебя тип личности.
+    </p>
+    <button onclick="start()">
+      Начать тест ✨
+    </button>
+    <div class="small">
+      5 вопросов · 30 секунд · Развлечение
+    </div>
+  `;
+}
+
+function start() {
+  sound(600);
+  current = 0;
+  showQuestion();
+}
+
+function showQuestion() {
+  busy = false;
+
+  const q = questions[current];
+
+  app.innerHTML = `
+    <div class="small">
+      Вопрос ${current + 1} из ${questions.length}
+    </div>
+
+    <div class="progress">
+      <div class="bar" style="
+        width:${(current + 1) /
+        questions.length * 100}%">
+      </div>
+    </div>
+
+    <div class="emoji">${q.emoji}</div>
+
+    <h1>${q.title}</h1>
+
+    ${q.answers.map(answer => `
+      <button class="secondary"
+        onclick="nextQuestion()">
+        ${answer}
+      </button>
+    `).join("")}
+
+    <p class="comment" id="comment"></p>
+  `;
+}
+
+function nextQuestion() {
+  if (busy) return;
+
+  busy = true;
+  sound(550 + current * 80);
+
+  document.getElementById("comment")
+    .textContent = comments[
+      Math.floor(Math.random() * comments.length)
+    ];
+
+  app.querySelectorAll("button")
+    .forEach(b => b.disabled = true);
+
+  timer = setTimeout(() => {
+    current++;
+
+    if (current < questions.length) {
+      showQuestion();
+    } else {
+      loading();
+    }
+  }, 650);
+}
+
+function loading() {
+  app.innerHTML = `
+    <div class="emoji">🤖</div>
+    <h1>Анализируем ответы...</h1>
+    <p>Наш искусственный хомяк работает.</p>
+
+    <div class="progress">
+      <div class="bar" id="loadingBar"
+        style="width:0%">
+      </div>
+    </div>
+
+    <h2 id="percent">0%</h2>
+  `;
+
+  let n = 0;
+
+  function tick() {
+    n = Math.min(100, n + 4);
+
+    document.getElementById("loadingBar")
+      .style.width = n + "%";
+
+    document.getElementById("percent")
+      .textContent = n + "%";
+
+    if (n === 100) {
+      timer = setTimeout(hack, 500);
+    } else {
+      timer = setTimeout(tick, 65);
+    }
+  }
+
+  tick();
+}
+
+function hack() {
+  document.body.classList.add("hacked");
+  sound(150, .4);
+
+  app.innerHTML = `
+    <div class="emoji">⚠️</div>
+    <h1 class="danger">ОШИБКА СИСТЕМЫ</h1>
+
+    <div class="terminal" id="terminal"></div>
+
+    <button class="exit" onclick="reveal()">
+      Завершить симуляцию
+    </button>
+  `;
+
+  const lines = [
+    "> Запуск симуляции PRANK.EXE...",
+    "> Подключение хомяка...",
+    "> Поиск секретных мемов...",
+    "> Анализ содержимого холодильника...",
+    "> Обнаружена любовь к TikTok...",
+    "> Загрузка виртуальных данных: 99%",
+    "> ОПЕРАЦИЯ ЗАВЕРШЕНА"
+  ];
+
+  let i = 0;
+
+  function printLine() {
+    const terminal =
+      document.getElementById("terminal");
+
+    if (!terminal) return;
+
+    const line = document.createElement("div");
+    line.textContent = lines[i];
+    terminal.appendChild(line);
+
+    sound(250 + i * 70, .07);
+    i++;
+
+    if (i < lines.length) {
+      timer = setTimeout(printLine, 380);
+    } else {
+      timer = setTimeout(consent, 700);
+    }
+  }
+
+  printLine();
+}
+
+function consent() {
+  app.innerHTML = `
+    <div class="emoji">😈</div>
+
+    <h1 class="danger">
+      ВЫ УСПЕШНО ВЗЛОМАНЫ!
+    </h1>
+
+    <p>
+      Спасибо за участие в нашем
+      очень подозрительном тесте.
+    </p>
+
+    <h3>
+      Вы согласны передать нам
+      все свои данные?
+    </h3>
+
+    <button onclick="reveal()">
+      ДА
+    </button>
+
+    <button id="noButton"
+      class="secondary"
+      onclick="refuse()">
+      НЕТ
+    </button>
+
+    <button class="exit" onclick="reveal()">
+      Завершить симуляцию
+    </button>
+  `;
+
+  const no = document.getElementById("noButton");
+
+  no.addEventListener("mouseenter", () => {
+    if (dodged) return;
+
+    dodged = true;
+    no.style.transform = "translateX(25px)";
+
+    timer = setTimeout(() => {
+      no.style.transform = "";
+    }, 350);
+  });
+}
+
+function refuse() {
+  stopTimer();
+  sound(180, .3);
+
+  app.innerHTML = `
+    <div class="emoji">😈</div>
+
+    <h1 class="danger">
+      СУПЕР!
+    </h1>
+
+    <p>
+      Мы знали, что ты выберешь «НЕТ».
+    </p>
+
+    <h2>
+      Поэтому твои данные якобы
+      уже у нас! 😂
+    </h2>
+
+    <button onclick="reveal()">
+      ЧТОООО?! 😳
+    </button>
+
+    <div class="small">
+      Раскрытие шутки через 3 секунды...
+    </div>
+  `;
+
+  timer = setTimeout(reveal, 3000);
+}
+
+function reveal() {
+  stopTimer();
+
+  document.body.classList.remove("hacked");
+  document.title = "PRANK.EXE 😂";
+
+  sound(750, .25);
+  confetti();
+
+  const endings = [
+    "Тебя официально подкололи!",
+    "Хакер оказался хомяком!",
+    "Твой холодильник в безопасности!",
+    "Уровень доверчивости: легендарный!"
+  ];
+
+  const ending = endings[
+    Math.floor(Math.random() * endings.length)
+  ];
+
+  app.innerHTML = `
+    <div class="emoji">🤣</div>
+
+    <h1>ЭТО БЫЛ ПРАНК!</h1>
+
+    <h3>${ending}</h3>
+
+    <p>
+      Расслабься! Никто тебя не взломал.
+      Сайт не получал доступ к твоим
+      фотографиям, контактам или файлам.
+      Ответы никуда не отправлялись.
+    </p>
+
+    <button onclick="sharePrank()">
+      Подколоть друга 😈
+    </button>
+
+    <button class="secondary"
+      onclick="home()">
+      Пройти ещё раз
+    </button>
+
+    <p id="shareStatus" class="comment"></p>
+
+    <div class="small">
+      PRANK.EXE · Made for fun
+    </div>
+  `;
+}
+
+function confetti() {
+  const colors = [
+    "#ff0080", "#00eaff", "#ffe600",
+    "#a855f7", "#00ff88", "#ffffff"
+  ];
+
+  for (let i = 0; i < 100; i++) {
+    const c = document.createElement("div");
+
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.width = 5 + Math.random() * 9 + "px";
+    c.style.height = 8 + Math.random() * 10 + "px";
+
+    c.style.background = colors[
+      Math.floor(Math.random() * colors.length)
+    ];
+
+    c.style.animationDuration =
+      2 + Math.random() * 3 + "s";
+
+    c.style.animationDelay =
+      Math.random() * .8 + "s";
+
+    document.body.appendChild(c);
+
+    setTimeout(() => c.remove(), 6000);
+  }
+}
+
+async function sharePrank() {
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title: "Тест личности",
+        text: "Попробуй пройти этот тест 😂",
+        url: location.href
+      });
+    } else {
+      await navigator.clipboard.writeText(
+        location.href
+      );
+
+      document.getElementById("shareStatus")
+        .textContent = "Ссылка скопирована! 😈";
+    }
+  } catch (e) {
+    document.getElementById("shareStatus")
+      .textContent = "Можешь скопировать ссылку из браузера.";
+  }
+}
+
+home();
+</script>
+
+</body>
+</html>
