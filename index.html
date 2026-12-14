@@ -24,7 +24,6 @@ body {
   background-size: 400% 400%;
   animation: gradient 12s ease infinite;
   overflow-x: hidden;
-  transition: background 1s;
 }
 
 @keyframes gradient {
@@ -42,12 +41,6 @@ body {
   backdrop-filter: blur(20px);
   box-shadow: 0 20px 70px #0005;
   text-align: center;
-  animation: appear .5s ease;
-}
-
-@keyframes appear {
-  from {opacity:0; transform:scale(.94)}
-  to {opacity:1; transform:scale(1)}
 }
 
 .emoji {
@@ -121,10 +114,9 @@ button:disabled {
 .comment {
   color: #ffe66d;
   min-height: 25px;
+  margin-top: 15px;
   font-size: 14px;
 }
-
-/* ЧЕРНЫЙ ЭКРАН */
 
 body.dark {
   background: #000;
@@ -139,12 +131,13 @@ body.dark .card {
 }
 
 .warning {
-  width: 110px;
-  height: 110px;
-  margin: 0 auto 25px;
+  display: block;
+  width: 105px;
+  height: 105px;
+  margin: 25px auto;
   color: #ff2038;
-  animation: pulse 1.5s ease-in-out infinite;
-  filter: drop-shadow(0 0 18px #ff003366);
+  animation: pulse 1.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px #ff003366);
 }
 
 @keyframes pulse {
@@ -153,8 +146,8 @@ body.dark .card {
     transform: scale(1);
   }
   50% {
-    opacity: .45;
-    transform: scale(.94);
+    opacity: .5;
+    transform: scale(.95);
   }
 }
 
@@ -172,12 +165,12 @@ body.dark .card {
 }
 
 .terminal {
-  margin-top: 25px;
+  margin-top: 20px;
   background: #030805;
   border: 1px solid #123b25;
   border-radius: 12px;
   padding: 15px;
-  min-height: 180px;
+  min-height: 145px;
   text-align: left;
   font: 12px/1.9 monospace;
   color: #00ff88;
@@ -191,13 +184,13 @@ body.dark .card {
 
 .percent {
   color: #ff2038;
-  font: bold 30px monospace;
+  font: bold 32px monospace;
 }
 
 .exit {
   background: transparent;
-  color: #999;
-  font-size: 12px;
+  color: #aaa;
+  font-size: 13px;
   font-weight: normal;
 }
 
@@ -402,10 +395,10 @@ function next() {
     } else {
       blackout();
     }
-  }, 650);
+  }, 400);
 }
 
-/* ПЕРЕХОД В ЧЕРНЫЙ ЭКРАН */
+/* ЧЕРНЫЙ ЭКРАН: 0.8 СЕКУНДЫ */
 
 function blackout() {
   document.body.classList.add("dark");
@@ -416,11 +409,13 @@ function blackout() {
     </button>
   `;
 
-  timer = setTimeout(alertScreen, 1800);
+  timer = setTimeout(alertScreen, 800);
 }
 
+/* ПРЕДУПРЕЖДЕНИЕ: 2 СЕКУНДЫ */
+
 function alertScreen() {
-  sound(160, .5);
+  sound(160, .4);
 
   app.innerHTML = `
     <div class="system">SYSTEM ALERT</div>
@@ -440,10 +435,10 @@ function alertScreen() {
     </button>
   `;
 
-  timer = setTimeout(scan, 3000);
+  timer = setTimeout(scan, 2000);
 }
 
-/* МЕДЛЕННАЯ ВИРТУАЛЬНАЯ ЗАГРУЗКА */
+/* БЫСТРАЯ ЗАГРУЗКА: 4 СЕКУНДЫ */
 
 function scan() {
   app.innerHTML = `
@@ -471,18 +466,15 @@ function scan() {
     </button>
   `;
 
-  const lines = [
-    "[OK] Initializing environment...",
-    "[OK] Virtual connection established",
-    "[OK] Checking test packages...",
-    "[OK] Processing sample data...",
-    "[OK] Verifying virtual records...",
-    "[OK] Preparing final operation...",
-    "[!!] Awaiting confirmation..."
+  const steps = [
+    [12, "[OK] Initializing environment..."],
+    [37, "[OK] Virtual connection established"],
+    [58, "[OK] Checking test packages..."],
+    [84, "[OK] Processing sample data..."],
+    [99, "[!!] Awaiting confirmation..."]
   ];
 
-  let n = 0;
-  let lineIndex = 0;
+  let i = 0;
 
   function tick() {
     const bar = document.getElementById("bar");
@@ -491,35 +483,32 @@ function scan() {
 
     if (!bar || !percent) return;
 
-    n = Math.min(99, n + 1);
+    const step = steps[i];
 
-    bar.style.width = n + "%";
-    percent.textContent = n + "%";
+    bar.style.width = step[0] + "%";
+    percent.textContent = step[0] + "%";
 
-    if (n % 15 === 1 &&
-        lineIndex < lines.length) {
+    const line = document.createElement("div");
+    line.textContent = step[1];
 
-      const line = document.createElement("div");
+    document.getElementById("terminal")
+      .appendChild(line);
 
-      line.textContent = lines[lineIndex++];
-      document.getElementById("terminal")
-        .appendChild(line);
+    sound(350 + i * 80, .08);
 
-      sound(400 + lineIndex * 50, .08);
-    }
+    i++;
 
-    if (n < 99) {
-      timer = setTimeout(tick,
-        130 + Math.random() * 100);
+    if (i < steps.length) {
+      timer = setTimeout(tick, 800);
     } else {
-      timer = setTimeout(consent, 3000);
+      timer = setTimeout(consent, 1000);
     }
   }
 
-  tick();
+  timer = setTimeout(tick, 800);
 }
 
-/* ВОПРОС ДА ИЛИ НЕТ */
+/* ДА ИЛИ НЕТ */
 
 function consent() {
   sound(200, .3);
@@ -552,9 +541,12 @@ function consent() {
       Завершить
     </button>
   `;
+
+  timer = setTimeout(reveal, 12000);
 }
 
 function refuse() {
+  stop();
   sound(180, .3);
 
   app.innerHTML = `
@@ -572,10 +564,10 @@ function refuse() {
     </button>
   `;
 
-  timer = setTimeout(reveal, 2500);
+  timer = setTimeout(reveal, 2000);
 }
 
-/* РАСКРЫТИЕ ШУТКИ */
+/* ФИНАЛ */
 
 function reveal() {
   stop();
@@ -608,7 +600,7 @@ function reveal() {
     <p id="status"></p>
 
     <div class="small">
-      PRANK.EXE · V2.0
+      PRANK.EXE · V2.1
     </div>
   `;
 
