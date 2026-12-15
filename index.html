@@ -10,289 +10,259 @@
 *{box-sizing:border-box}
 
 body{
-  margin:0;
-  min-height:100dvh;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(130deg,
-    #19002e,#512da8,#0077b6,#a21caf);
-  color:white;
-  font:16px system-ui,sans-serif;
+ margin:0;
+ min-height:100dvh;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(135deg,#19002e,#512da8,#0077b6,#a21caf);
+ color:white;
+ font:16px system-ui,sans-serif;
 }
 
 main{
-  position:relative;
-  z-index:2;
-  width:min(94%,440px);
-  padding:24px;
-  text-align:center;
-  background:#ffffff16;
-  border:1px solid #ffffff30;
-  border-radius:26px;
-  box-shadow:0 20px 60px #0005;
+ position:relative;
+ z-index:2;
+ width:min(94%,440px);
+ padding:24px;
+ text-align:center;
+ background:#ffffff16;
+ border:1px solid #ffffff30;
+ border-radius:26px;
+ box-shadow:0 20px 60px #0005;
 }
 
 button{
-  display:block;
-  width:100%;
-  padding:15px;
-  margin:12px 0;
-  border:1px solid #ffffff30;
-  border-radius:14px;
-  background:#ffffff19;
-  color:white;
-  font:600 16px system-ui;
-  cursor:pointer;
+ display:block;
+ width:100%;
+ padding:15px;
+ margin:12px 0;
+ border:1px solid #ffffff30;
+ border-radius:14px;
+ background:#ffffff19;
+ color:white;
+ font:600 16px system-ui;
+ cursor:pointer;
 }
 
 .primary{
-  background:linear-gradient(90deg,
-    #7c3aed,#ec4899);
+ background:linear-gradient(90deg,#7c3aed,#ec4899);
 }
 
 small{color:#ccc}
 p{line-height:1.6}
 
 #matrix{
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
-  display:none;
-  pointer-events:none;
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ display:none;
+ pointer-events:none;
 }
 
 body.dark{
-  background:#000;
+ background:#000;
 }
 
 body.dark #matrix{
-  display:block;
+ display:block;
 }
 
 body.dark main{
-  background:#000d;
-  border:1px solid #70202a;
-  border-radius:5px;
-  box-shadow:0 0 70px #a0002033;
-  font-family:monospace;
+ background:#000e;
+ border:1px solid #70202a;
+ border-radius:6px;
+ box-shadow:0 0 70px #a0002033;
+ font-family:monospace;
 }
 
 body.dark h1{
-  color:#ff4050;
-  letter-spacing:3px;
-  margin:12px 0;
-}
-
-body.dark button{
-  border-radius:4px;
-  font-family:monospace;
-}
-
-#veil{
-  position:fixed;
-  inset:0;
-  background:#000;
-  z-index:3;
-  pointer-events:none;
-  opacity:0;
-}
-
-body.dark #veil{
-  animation:fade 3s ease-in-out infinite;
-}
-
-body.dark:after{
-  content:'';
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  box-shadow:inset 0 0 100px #d0003055;
-  animation:glow 3s infinite;
-}
-
-@keyframes fade{
-  0%,100%{opacity:0}
-  50%{opacity:.30}
-}
-
-@keyframes glow{
-  50%{opacity:.2}
+ color:#ff3045;
+ letter-spacing:4px;
+ margin:10px 0;
+ text-shadow:0 0 15px #ff003355;
 }
 
 body.blackout{
-  background:#000!important;
+ background:#000!important;
 }
 
 body.blackout main,
-body.blackout #matrix,
-body.blackout #veil,
-body.blackout:after{
-  display:none!important;
+body.blackout #matrix{
+ display:none!important;
+}
+
+#exit{
+ display:none;
+ position:fixed;
+ right:12px;
+ top:max(12px,env(safe-area-inset-top));
+ z-index:20;
+ width:44px;
+ height:44px;
+ margin:0;
+ padding:0;
+ border:1px solid #555;
+ border-radius:50%;
+ background:#111;
+ color:#ccc;
+ font-size:24px;
+}
+
+body.dark #exit,
+body.blackout #exit{
+ display:block;
 }
 
 .hood{
-  width:115px;
-  height:115px;
-  filter:drop-shadow(0 0 20px #e00035);
+ width:100px;
+ height:100px;
+ filter:drop-shadow(0 0 18px #e00035);
 }
 
 .track{
-  height:4px;
-  background:#32151b;
-  margin:18px 0;
+ height:5px;
+ background:#32151b;
+ margin:18px 0 8px;
+ border-radius:5px;
+ overflow:hidden;
 }
 
 .bar{
-  height:100%;
-  width:0;
-  background:#ff3045;
-  transition:width .2s;
-  box-shadow:0 0 12px #ff3045;
+ height:100%;
+ width:0;
+ background:#ff3045;
+ transition:width .15s;
+ box-shadow:0 0 12px #ff3045;
 }
 
-/* СОЦИАЛЬНЫЕ СЕТИ */
-
 .social-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px 8px;
-  margin:20px 0;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:17px 8px;
+ margin:20px 0;
 }
 
 .social{
-  opacity:0;
-  animation:show .6s forwards;
-  animation-delay:var(--delay);
+ opacity:0;
+ animation:show .5s forwards;
+ animation-delay:var(--delay);
 }
 
 @keyframes show{
-  from{
-    opacity:0;
-    transform:scale(.7);
-  }
-  to{
-    opacity:1;
-    transform:scale(1);
-  }
+ from{opacity:0;transform:scale(.75)}
+ to{opacity:1;transform:scale(1)}
 }
 
 .social-circle{
-  position:relative;
-  width:58px;
-  height:58px;
-  margin:auto;
-  display:grid;
-  place-items:center;
+ position:relative;
+ width:60px;
+ height:60px;
+ margin:auto;
+ display:grid;
+ place-items:center;
 }
 
-.social-circle img{
-  width:32px;
-  height:32px;
-  object-fit:contain;
+.logo{
+ width:35px;
+ height:35px;
+ display:grid;
+ place-items:center;
+}
+
+.logo svg{
+ width:100%;
+ height:100%;
 }
 
 .ring{
-  position:absolute;
-  inset:0;
-  border:2px solid #ffffff18;
-  border-top-color:var(--color);
-  border-right-color:var(--color);
-  border-radius:50%;
-  animation:spin 1s linear infinite;
+ position:absolute;
+ inset:0;
+ border:2px solid #ffffff15;
+ border-top-color:var(--color);
+ border-right-color:var(--color);
+ border-radius:50%;
+ animation:spin .85s linear infinite;
+ box-shadow:0 0 10px #ffffff10;
 }
 
 @keyframes spin{
-  to{transform:rotate(360deg)}
+ to{transform:rotate(360deg)}
 }
 
 .social-name{
-  font-size:10px;
-  color:#ccc;
-  margin-top:8px;
+ font-size:10px;
+ color:#ccc;
+ margin-top:7px;
 }
 
 .social-status{
-  font-size:9px;
-  color:#00d65c;
-  margin-top:4px;
+ font-size:9px;
+ color:#00d65c;
+ margin-top:4px;
 }
 
-/* ОТКЛОНЕНИЕ ОПЕРАЦИИ */
+.social.complete .ring{
+ animation:none;
+ border-color:#00e676;
+}
 
 .denied{
-  background:#a00020!important;
-  border-color:#ff3045!important;
-  box-shadow:0 0 22px #ff003377;
-  animation:shake .4s ease;
+ background:#a00020!important;
+ border-color:#ff3045!important;
+ box-shadow:0 0 24px #ff003377;
+ animation:shake .4s ease;
 }
 
 @keyframes shake{
-  0%,100%{transform:translateX(0)}
-  25%{transform:translateX(-4px)}
-  75%{transform:translateX(4px)}
+ 0%,100%{transform:translateX(0)}
+ 25%{transform:translateX(-4px)}
+ 75%{transform:translateX(4px)}
 }
 
 #message{
-  color:#ff3045;
-  font-size:14px;
-  min-height:20px;
-}
-
-.real-exit{
-  background:transparent;
-  border:0;
-  color:#bbb;
-  font-size:12px;
+ color:#ff3045;
+ min-height:20px;
+ font-size:13px;
 }
 
 .signature{
-  font-size:11px;
-  letter-spacing:2px;
-  opacity:.65;
-  margin-top:24px;
+ font-size:11px;
+ letter-spacing:2px;
+ opacity:.65;
+ margin-top:24px;
 }
 
 .final{
-  animation:appear .8s ease;
+ animation:appear .8s ease;
 }
 
 @keyframes appear{
-  from{
-    opacity:0;
-    transform:scale(.94);
-  }
-  to{
-    opacity:1;
-    transform:scale(1);
-  }
+ from{opacity:0;transform:scale(.94)}
+ to{opacity:1;transform:scale(1)}
 }
 
 .confetti{
-  position:fixed;
-  top:-15px;
-  width:8px;
-  height:12px;
-  pointer-events:none;
-  animation:fall 3s linear forwards;
-  z-index:5;
+ position:fixed;
+ top:-15px;
+ width:8px;
+ height:12px;
+ pointer-events:none;
+ animation:fall 3s linear forwards;
+ z-index:5;
 }
 
 @keyframes fall{
-  to{
-    transform:translateY(110vh)
-    rotate(720deg);
-  }
+ to{transform:translateY(110vh) rotate(720deg)}
 }
 
 @media(prefers-reduced-motion:reduce){
-  *,*:after{
-    animation:none!important;
-    transition:none!important;
-  }
-
-  .social{opacity:1}
-  .confetti{display:none}
+ *,*:after{
+  animation:none!important;
+  transition:none!important;
+ }
+ .social{opacity:1}
+ .confetti{display:none}
 }
 </style>
 </head>
@@ -300,13 +270,17 @@ body.blackout:after{
 <body>
 
 <canvas id="matrix" aria-hidden="true"></canvas>
-<div id="veil"></div>
+
+<button id="exit"
+ aria-label="Выйти из игры"
+ onclick="reveal()">×</button>
+
 <main id="app"></main>
 
 <audio id="audio"
-  src="./laugh.mp3"
-  preload="auto"
-  playsinline>
+ src="./laugh.mp3"
+ preload="auto"
+ playsinline>
 </audio>
 
 <script>
@@ -319,6 +293,7 @@ const audio=document.querySelector('#audio');
 let q=0;
 let timer;
 let stream;
+let denyTimer;
 let ac;
 let buffer;
 let loading;
@@ -326,640 +301,569 @@ let source;
 let done=false;
 
 const reduced=matchMedia(
-  '(prefers-reduced-motion: reduce)'
+ '(prefers-reduced-motion: reduce)'
 ).matches;
 
 /* ЗВУК */
 
 function unlock(){
+ try{
+  const A=window.AudioContext ||
+   window.webkitAudioContext;
 
-  try{
+  if(!A)return;
 
-    const A=window.AudioContext ||
-      window.webkitAudioContext;
+  ac ||= new A();
+  ac.resume().catch(()=>{});
 
-    if(!A)return;
-
-    ac ||= new A();
-
-    ac.resume().catch(()=>{});
-
-    if(!buffer&&!loading){
-
-      loading=fetch('./laugh.mp3')
-
-        .then(r=>{
-          if(!r.ok)throw Error();
-          return r.arrayBuffer();
-        })
-
-        .then(b=>ac.decodeAudioData(b))
-
-        .then(b=>buffer=b)
-
-        .catch(()=>{})
-
-        .finally(()=>loading=null);
-    }
-
-  }catch(e){}
+  if(!buffer&&!loading){
+   loading=fetch('./laugh.mp3')
+    .then(r=>{
+     if(!r.ok)throw Error();
+     return r.arrayBuffer();
+    })
+    .then(b=>ac.decodeAudioData(b))
+    .then(b=>buffer=b)
+    .catch(()=>{})
+    .finally(()=>loading=null);
+  }
+ }catch(e){}
 }
 
 function stopAudio(){
-
-  try{source?.stop()}catch(e){}
-
-  source=null;
-  audio.pause();
-
-  try{audio.currentTime=0}catch(e){}
+ try{source?.stop()}catch(e){}
+ source=null;
+ audio.pause();
+ try{audio.currentTime=0}catch(e){}
 }
 
 async function laugh(){
+ stopAudio();
 
-  stopAudio();
+ try{
+  if(ac?.state==='running'&&buffer){
+   source=ac.createBufferSource();
+   source.buffer=buffer;
 
-  try{
+   const gain=ac.createGain();
+   gain.gain.value=.8;
 
-    if(ac?.state==='running'&&buffer){
+   source.connect(gain);
+   gain.connect(ac.destination);
+   source.start();
+   return;
+  }
 
-      source=ac.createBufferSource();
+  await audio.play();
 
-      source.buffer=buffer;
-
-      const gain=ac.createGain();
-
-      gain.gain.value=.8;
-
-      source.connect(gain);
-      gain.connect(ac.destination);
-
-      source.start();
-
-      return;
-    }
-
-    await audio.play();
-
-  }catch(e){}
+ }catch(e){}
 }
 
 /* ВИБРАЦИЯ */
 
 function vibrate(pattern){
-
-  try{
-
-    if(!reduced&&navigator.vibrate){
-
-      navigator.vibrate(pattern);
-
-    }
-
-  }catch(e){}
+ try{
+  if(!reduced&&navigator.vibrate){
+   navigator.vibrate(pattern);
+  }
+ }catch(e){}
 }
 
 function stop(){
-
-  clearTimeout(timer);
-  clearInterval(stream);
-
-  try{navigator.vibrate?.(0)}catch(e){}
+ clearTimeout(timer);
+ clearTimeout(denyTimer);
+ clearInterval(stream);
+ try{navigator.vibrate?.(0)}catch(e){}
 }
 
 /* ВОПРОСЫ */
 
 const questions=[
+ ['Ты считаешь себя умным?',
+  'Конечно','Иногда','Без комментариев'],
 
-  ['Ты считаешь себя умным?',
-   'Конечно','Иногда','Без комментариев'],
+ ['Что ты обычно делаешь ночью?',
+  'Сплю','Сижу в TikTok','Ем'],
 
-  ['Что ты обычно делаешь ночью?',
-   'Сплю','Сижу в TikTok','Ем'],
+ ['Ты доверяешь своей интуиции?',
+  'Всегда','Иногда','Никогда'],
 
-  ['Ты доверяешь своей интуиции?',
-   'Всегда','Иногда','Никогда'],
+ ['Ты умеешь хранить секреты?',
+  'Да','Нет','Смотря какие'],
 
-  ['Ты умеешь хранить секреты?',
-   'Да','Нет','Смотря какие'],
-
-  ['Ты уверен в своих ответах?',
-   'На 100%','Не совсем','Наверное']
-
+ ['Ты уверен в своих ответах?',
+  'На 100%','Не совсем','Наверное']
 ];
 
 function home(){
+ stop();
+ stopAudio();
 
-  stop();
-  stopAudio();
+ document.body.className='';
+ app.className='';
 
-  document.body.className='';
-  app.className='';
+ document.querySelectorAll('.confetti')
+  .forEach(c=>c.remove());
 
-  document.querySelectorAll('.confetti')
-    .forEach(c=>c.remove());
+ q=0;
+ done=false;
 
-  q=0;
-  done=false;
+ document.title='Тест личности';
 
-  document.title='Тест личности';
+ app.innerHTML=`
+  <small>ИНТЕРАКТИВНАЯ ИГРА</small>
 
-  app.innerHTML=`
+  <h1>Насколько хорошо ты знаешь себя?</h1>
 
-    <small>ТЕСТ ЛИЧНОСТИ</small>
+  <p>Ответь на 5 простых вопросов.</p>
 
-    <h1>Насколько хорошо ты знаешь себя?</h1>
-
-    <p>Ответь на 5 простых вопросов.</p>
-
-    <button class="primary"
-      onclick="unlock();question()">
-      Начать тест
-    </button>
-
-    <small>
-      Интерактивная игра с вымышленными
-      событиями и визуальными эффектами
-    </small>
-
-  `;
+  <button class="primary"
+   onclick="unlock();question()">
+   Начать тест
+  </button>
+ `;
 }
 
 function question(){
+ app.innerHTML=`
+  <small>Вопрос ${q+1} из 5</small>
 
-  app.innerHTML=`
+  <h2>${questions[q][0]}</h2>
 
-    <small>Вопрос ${q+1} из 5</small>
-
-    <h2>${questions[q][0]}</h2>
-
-    ${questions[q].slice(1).map(a=>`
-
-      <button onclick="next()">
-        ${a}
-      </button>
-
-    `).join('')}
-
-  `;
+  ${questions[q].slice(1).map(a=>`
+   <button onclick="next()">${a}</button>
+  `).join('')}
+ `;
 }
 
 function next(){
+ unlock();
+ q++;
 
-  unlock();
-
-  q++;
-
-  if(q<5){
-
-    question();
-
-  }else{
-
-    blackout();
-
-  }
+ if(q<5){
+  question();
+ }else{
+  blackout();
+ }
 }
 
-/* ДВИЖУЩИЙСЯ ФОН */
+/* ДВИЖУЩИЙСЯ КОД */
 
 const chars=
-  'ABCDEFGHIJKLMNOPQRSTUVWXYZ'+
-  'abcdefghijklmnopqrstuvwxyz'+
-  '0123456789#$%&@<>[]{}:;+=/';
+ 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'+
+ 'abcdefghijklmnopqrstuvwxyz'+
+ '0123456789#$%&@<>[]{}:;+=/';
 
 function matrix(){
+ clearInterval(stream);
 
-  clearInterval(stream);
+ const d=Math.min(devicePixelRatio||1,2);
+ const w=innerWidth;
+ const h=innerHeight;
 
-  const d=Math.min(devicePixelRatio||1,2);
-  const w=innerWidth;
-  const h=innerHeight;
+ canvas.width=w*d;
+ canvas.height=h*d;
 
-  canvas.width=w*d;
-  canvas.height=h*d;
+ ctx.setTransform(d,0,0,d,0,0);
+ ctx.fillStyle='#020602';
+ ctx.fillRect(0,0,w,h);
+ ctx.font='10px monospace';
 
-  ctx.setTransform(d,0,0,d,0,0);
+ function line(y){
+  let s='';
 
-  ctx.fillStyle='#020602';
-  ctx.fillRect(0,0,w,h);
-
-  ctx.font='10px monospace';
-
-  function line(y){
-
-    let s='';
-
-    for(let i=0;i<Math.ceil(w/6);i++){
-
-      s+=chars[
-        Math.random()*chars.length|0
-      ];
-    }
-
-    ctx.fillStyle=
-      Math.random()>.8
-        ?'#00ff55'
-        :'#009c35';
-
-    ctx.fillText(s,0,y);
+  for(let i=0;i<Math.ceil(w/6);i++){
+   s+=chars[Math.random()*chars.length|0];
   }
 
-  for(let y=12;y<h;y+=13){
+  ctx.fillStyle=Math.random()>.8
+   ?'#00ff55':'#009c35';
 
-    line(y);
+  ctx.fillText(s,0,y);
+ }
 
-  }
+ for(let y=12;y<h;y+=13)line(y);
 
-  if(!reduced){
+ if(!reduced){
+  stream=setInterval(()=>{
+   ctx.drawImage(
+    canvas,0,13*d,
+    canvas.width,canvas.height-13*d,
+    0,0,w,h-13
+   );
 
-    stream=setInterval(()=>{
+   ctx.fillStyle='#020602';
+   ctx.fillRect(0,h-13,w,13);
+   line(h-2);
 
-      ctx.drawImage(
-        canvas,
-        0,
-        13*d,
-        canvas.width,
-        canvas.height-13*d,
-        0,
-        0,
-        w,
-        h-13
-      );
-
-      ctx.fillStyle='#020602';
-
-      ctx.fillRect(0,h-13,w,13);
-
-      line(h-2);
-
-    },30);
-  }
+  },30);
+ }
 }
 
-/* ЛОГОТИПЫ СОЦСЕТЕЙ */
+/* ВСТРОЕННЫЕ ИКОНКИ SVG */
+
+const icons={
+
+ instagram:`
+ <svg viewBox="0 0 48 48">
+ <defs>
+ <linearGradient id="ig" x1="0" y1="1" x2="1" y2="0">
+ <stop stop-color="#ffce54"/>
+ <stop offset=".45" stop-color="#e1306c"/>
+ <stop offset="1" stop-color="#833ab4"/>
+ </linearGradient>
+ </defs>
+ <rect width="48" height="48" rx="12" fill="url(#ig)"/>
+ <rect x="10" y="10" width="28" height="28" rx="9"
+ fill="none" stroke="white" stroke-width="3"/>
+ <circle cx="24" cy="24" r="7"
+ fill="none" stroke="white" stroke-width="3"/>
+ <circle cx="33" cy="15" r="2" fill="white"/>
+ </svg>`,
+
+ tiktok:`
+ <svg viewBox="0 0 48 48">
+ <rect width="48" height="48" rx="11" fill="#080808"/>
+ <g fill="none" stroke-width="6">
+ <path d="M27 8V30a8 8 0 1 1-8-8M27 8q2 10 12 10"
+ stroke="#25f4ee" transform="translate(-2,1)"/>
+ <path d="M27 8V30a8 8 0 1 1-8-8M27 8q2 10 12 10"
+ stroke="#fe2c55" transform="translate(2,1)"/>
+ <path d="M27 8V30a8 8 0 1 1-8-8M27 8q2 10 12 10"
+ stroke="white"/>
+ </g>
+ </svg>`,
+
+ whatsapp:`
+ <svg viewBox="0 0 48 48">
+ <circle cx="24" cy="24" r="23" fill="#25d366"/>
+ <path d="M11 37l2-8a15 15 0 1 1 7 8z"
+ fill="none" stroke="white" stroke-width="2.5"/>
+ <path d="M18 14q-7 5 1 15t15 1l-6-4-3 3q-6-3-7-8l3-2z"
+ fill="white"/>
+ </svg>`,
+
+ telegram:`
+ <svg viewBox="0 0 48 48">
+ <circle cx="24" cy="24" r="24" fill="#26a5e4"/>
+ <path d="M8 23L39 10 33 38 22 30 17 35 18 26z"
+ fill="white"/>
+ <path d="M18 26L34 15 22 30 17 35z"
+ fill="#b9dbea"/>
+ </svg>`,
+
+ facebook:`
+ <svg viewBox="0 0 48 48">
+ <circle cx="24" cy="24" r="24" fill="#1877f2"/>
+ <path d="M27 48V29h7l1-8h-8v-5q0-4 8-3V6
+ h-6q-11 0-11 11v4h-6v8h6v19z"
+ fill="white"/>
+ </svg>`,
+
+ snapchat:`
+ <svg viewBox="0 0 48 48">
+ <rect width="48" height="48" rx="11" fill="#fffc00"/>
+ <path d="M24 7c-8 0-11 6-10 14l-5 2
+ q-3 3 6 6-2 6-9 8 5 4 11 2
+ 3 4 7 3 4 1 7-3 6 2 11-2
+ -7-2-9-8 9-3 6-6l-5-2
+ C35 13 32 7 24 7z"
+ fill="white" stroke="#111" stroke-width="1.5"/>
+ </svg>`,
+
+ youtube:`
+ <svg viewBox="0 0 48 48">
+ <rect x="1" y="8" width="46" height="32"
+ rx="10" fill="#ff0000"/>
+ <path d="M19 15L33 24 19 33z" fill="white"/>
+ </svg>`,
+
+ discord:`
+ <svg viewBox="0 0 48 48">
+ <rect width="48" height="48" rx="11" fill="#5865f2"/>
+ <path d="M12 12l8-3 2 4h4l2-4 8 3
+ q7 12 5 23l-9 4-4-5h-8l-4 5-9-4
+ q-2-11 5-23z" fill="white"/>
+ <ellipse cx="17" cy="25" rx="3.5" ry="4.5"
+ fill="#5865f2"/>
+ <ellipse cx="31" cy="25" rx="3.5" ry="4.5"
+ fill="#5865f2"/>
+ </svg>`,
+
+ messenger:`
+ <svg viewBox="0 0 48 48">
+ <defs>
+ <linearGradient id="ms" x2="0" y2="1">
+ <stop stop-color="#0084ff"/>
+ <stop offset="1" stop-color="#b32cff"/>
+ </linearGradient>
+ </defs>
+ <path d="M24 1C10 1 1 10 1 23q0 12 10 18v7
+ l8-5h5c14 0 23-9 23-21S38 1 24 1z"
+ fill="url(#ms)"/>
+ <path d="M8 29l12-15 9 8 11-7-12 16-9-8z"
+ fill="white"/>
+ </svg>`
+};
 
 const socials=[
-
-  ['Instagram','instagram','E4405F'],
-  ['TikTok','tiktok','FFFFFF'],
-  ['WhatsApp','whatsapp','25D366'],
-  ['Telegram','telegram','26A5E4'],
-  ['Facebook','facebook','1877F2'],
-  ['Snapchat','snapchat','FFFC00'],
-  ['YouTube','youtube','FF0000'],
-  ['Discord','discord','5865F2'],
-  ['Messenger','messenger','0084FF']
-
+ ['Instagram','instagram','#e4405f'],
+ ['TikTok','tiktok','#25f4ee'],
+ ['WhatsApp','whatsapp','#25d366'],
+ ['Telegram','telegram','#26a5e4'],
+ ['Facebook','facebook','#1877f2'],
+ ['Snapchat','snapchat','#fffc00'],
+ ['YouTube','youtube','#ff0000'],
+ ['Discord','discord','#5865f2'],
+ ['Messenger','messenger','#0084ff']
 ];
 
 function socialGrid(){
+ return `
+  <div class="social-grid">
+   ${socials.map(([name,id,color],i)=>`
+    <div class="social"
+     style="--color:${color};--delay:${i*.3}s">
 
-  return `
+     <div class="social-circle">
+      <div class="ring"></div>
+      <div class="logo">${icons[id]}</div>
+     </div>
 
-    <div class="social-grid">
-
-      ${socials.map(([name,slug,color],i)=>`
-
-        <div class="social"
-          style="
-            --color:#${color};
-            --delay:${i*.35}s
-          ">
-
-          <div class="social-circle">
-
-            <div class="ring"></div>
-
-            <img
-              src="https://cdn.simpleicons.org/${slug}/${color}"
-              alt="${name}"
-              onerror="this.style.display='none'"
-            >
-
-          </div>
-
-          <div class="social-name">
-            ${name}
-          </div>
-
-          <div class="social-status">
-            LOADING...
-          </div>
-
-        </div>
-
-      `).join('')}
-
+     <div class="social-name">${name}</div>
+     <div class="social-status">LOADING...</div>
     </div>
-
-  `;
+   `).join('')}
+  </div>
+ `;
 }
 
-/* ХАКЕР */
+/* СИЛУЭТ */
 
 const hood=`
+<svg class="hood" viewBox="0 0 200 200"
+ aria-hidden="true">
 
-<svg class="hood"
-  viewBox="0 0 200 200"
-  aria-hidden="true">
+ <path d="M8 200Q15 145 65 132
+ Q35 98 60 49Q78 15 100 5
+ Q122 15 140 49Q165 98 135 132
+ Q185 145 192 200Z"
+ fill="#080808" stroke="#8e2430" stroke-width="2"/>
 
-  <path
-    d="M8 200
-       Q15 145 65 132
-       Q35 98 60 49
-       Q78 15 100 5
-       Q122 15 140 49
-       Q165 98 135 132
-       Q185 145 192 200Z"
-    fill="#080808"
-    stroke="#8e2430"
-    stroke-width="2"
-  />
+ <path d="M100 18Q61 48 53 99
+ L100 151L147 99Q139 48 100 18"
+ fill="#222"/>
 
-  <path
-    d="M100 18
-       Q61 48 53 99
-       L100 151
-       L147 99
-       Q139 48 100 18"
-    fill="#222"
-  />
+ <path d="M100 55Q65 62 65 98
+ L100 137L135 98Q135 62 100 55"
+ fill="#000"/>
 
-  <path
-    d="M100 55
-       Q65 62 65 98
-       L100 137
-       L135 98
-       Q135 62 100 55"
-    fill="#000"
-  />
-
-  <path
-    d="M73 87 L96 98 L78 96Z
-       M127 87 L104 98 L122 96Z"
-    fill="#ff1738"
-  />
+ <path d="M73 87L96 98L78 96Z
+ M127 87L104 98L122 96Z"
+ fill="#ff1738"/>
 
 </svg>
-
 `;
 
-/* КНОПКИ */
-
-const controls=`
-
-  <button id="cancel"
-    onclick="deny()">
-    Отменить операцию
-  </button>
-
-  <div id="message"></div>
-
-  <button class="real-exit"
-    onclick="reveal()">
-    Выйти из игры
-  </button>
-
-`;
+/* АНИМАЦИЯ ОТКАЗА */
 
 function deny(){
+ unlock();
+ vibrate(100);
 
-  unlock();
+ const btn=document.querySelector('#cancel');
+ const msg=document.querySelector('#message');
 
-  vibrate(100);
+ if(!btn||!msg)return;
 
-  const btn=document.querySelector('#cancel');
-  const msg=document.querySelector('#message');
+ clearTimeout(denyTimer);
 
-  if(!btn||!msg)return;
+ btn.classList.remove('denied');
+ void btn.offsetWidth;
+ btn.classList.add('denied');
 
-  btn.classList.remove('denied');
+ btn.textContent='ACCESS DENIED';
+ msg.textContent='А уже поздно 😱';
 
-  void btn.offsetWidth;
-
-  btn.classList.add('denied');
-
-  btn.textContent='ACCESS DENIED';
-
-  msg.textContent='А уже поздно 😱';
-
-  setTimeout(()=>{
-
-    if(btn.isConnected){
-
-      btn.classList.remove('denied');
-
-      btn.textContent='Отменить операцию';
-
-    }
-
-  },1100);
+ denyTimer=setTimeout(()=>{
+  if(btn.isConnected){
+   btn.classList.remove('denied');
+   btn.textContent='Завершить';
+  }
+ },1100);
 }
 
-/* ПЕРВОЕ ЗАТУХАНИЕ */
+/* ПЕРЕХОД */
 
 function blackout(){
+ stop();
 
-  stop();
+ document.body.className='blackout';
+ app.innerHTML='';
 
-  document.body.className='blackout';
-
-  app.innerHTML='';
-
-  timer=setTimeout(scan,900);
+ timer=setTimeout(scan,900);
 }
 
 /* ЗАГРУЗКА */
 
 function scan(){
+ document.body.className='dark';
 
-  document.body.className='dark';
+ matrix();
 
-  matrix();
+ vibrate([100,300,100,300,100]);
 
-  vibrate([100,400,100,400,100]);
+ app.innerHTML=`
+  ${hood}
 
-  app.innerHTML=`
+  <h1>ERROR-404</h1>
 
-    ${hood}
+  <small>PRANK.EXE // GAME MODE</small>
 
-    <h1>ERROR-404</h1>
+  ${socialGrid()}
 
-    <small>Визуальная симуляция</small>
+  <div class="track">
+   <div class="bar" id="bar"></div>
+  </div>
 
-    ${socialGrid()}
+  <p id="percent">0%</p>
 
-    <div class="track">
+  <button id="cancel" onclick="deny()">
+   Завершить
+  </button>
 
-      <div class="bar" id="bar"></div>
+  <div id="message"></div>
+ `;
 
-    </div>
+ const start=performance.now();
 
-    <p id="percent">0%</p>
+ function tick(){
+  if(done)return;
 
-    ${controls}
+  const p=Math.min(
+   100,
+   Math.floor((performance.now()-start)/100)
+  );
 
-  `;
+  const bar=document.querySelector('#bar');
+  const percent=document.querySelector('#percent');
 
-  const start=performance.now();
+  if(!bar||!percent)return;
 
-  function tick(){
+  bar.style.width=p+'%';
+  percent.textContent=p+'%';
 
-    if(done)return;
-
-    const p=Math.min(
-      100,
-      Math.floor(
-        (performance.now()-start)/100
-      )
-    );
-
-    const bar=document.querySelector('#bar');
-    const percent=document.querySelector('#percent');
-
-    if(!bar||!percent)return;
-
-    bar.style.width=p+'%';
-
-    percent.textContent=p+'%';
-
-    if(p<100){
-
-      timer=setTimeout(tick,100);
-
-    }else{
-
-      finalBlackout();
-
+  document.querySelectorAll('.social')
+   .forEach((el,i)=>{
+    if(p>=(i+1)*10){
+     el.classList.add('complete');
+     el.querySelector('.social-status')
+      .textContent='COMPLETE';
     }
-  }
+   });
 
-  tick();
+  if(p<100){
+   timer=setTimeout(tick,100);
+  }else{
+   finalBlackout();
+  }
+ }
+
+ tick();
 }
 
-/* ТРИ СЕКУНДЫ ТЕМНОТЫ */
+/* ЧЁРНЫЙ ЭКРАН */
 
 function finalBlackout(){
+ stop();
 
-  stop();
+ app.innerHTML='';
+ document.body.className='blackout';
 
-  app.innerHTML='';
-
-  document.body.className='blackout';
-
-  timer=setTimeout(reveal,3000);
+ timer=setTimeout(reveal,3000);
 }
 
 /* ФИНАЛ */
 
 function reveal(){
+ if(done)return;
 
-  if(done)return;
+ done=true;
+ stop();
 
-  done=true;
+ document.body.className='';
+ app.className='final';
 
-  stop();
+ document.title='Попался!';
 
-  document.body.className='';
+ app.innerHTML=`
+  <div style="font-size:75px">🤣</div>
 
-  app.className='final';
+  <h1>ПОПАЛСЯ!</h1>
+  <h2>ЭТО БЫЛ ПРАНК!</h2>
 
-  document.title='Попался!';
+  <p>
+   Никто тебя не взломал.
+   Личные данные не собирались.
+  </p>
 
-  app.innerHTML=`
+  <button class="primary" onclick="share()">
+   Подколоть друга
+  </button>
 
-    <div style="font-size:75px">
-      🤣
-    </div>
+  <button onclick="home()">
+   Пройти ещё раз
+  </button>
 
-    <h1>ПОПАЛСЯ!</h1>
+  <div class="signature">kian_studia</div>
+ `;
 
-    <h2>ЭТО БЫЛ ПРАНК!</h2>
+ laugh();
 
-    <p>
-      Никто тебя не взломал.
-      Личные данные не собирались.
-    </p>
+ if(!reduced){
+  for(let i=0;i<90;i++){
+   const c=document.createElement('i');
 
-    <button class="primary"
-      onclick="share()">
-      Подколоть друга
-    </button>
+   c.className='confetti';
+   c.style.left=Math.random()*100+'vw';
 
-    <button onclick="home()">
-      Пройти ещё раз
-    </button>
+   c.style.background=
+    `hsl(${Math.random()*360},90%,60%)`;
 
-    <div class="signature">
-      kian_studia
-    </div>
+   c.style.animationDelay=Math.random()*.6+'s';
 
-  `;
+   document.body.append(c);
 
-  laugh();
-
-  if(!reduced){
-
-    for(let i=0;i<90;i++){
-
-      let c=document.createElement('i');
-
-      c.className='confetti';
-
-      c.style.left=
-        Math.random()*100+'vw';
-
-      c.style.background=
-        `hsl(${Math.random()*360},90%,60%)`;
-
-      c.style.animationDelay=
-        Math.random()*.6+'s';
-
-      document.body.append(c);
-
-      setTimeout(()=>c.remove(),4000);
-
-    }
+   setTimeout(()=>c.remove(),4000);
   }
+ }
 }
 
-/* ВЫХОД ЧЕРЕЗ ESC */
+/* ВЫХОД */
 
 document.addEventListener('keydown',e=>{
-
-  if(e.key==='Escape'&&!done&&
-    (document.body.classList.contains('dark')||
-     document.body.classList.contains('blackout'))){
-
-    reveal();
-
-  }
+ if(e.key==='Escape'&&!done&&
+  (document.body.classList.contains('dark')||
+   document.body.classList.contains('blackout'))){
+  reveal();
+ }
 });
 
 /* ПОДЕЛИТЬСЯ */
 
 async function share(){
+ const url=location.origin+location.pathname;
 
-  const url=
-    location.origin+location.pathname;
-
-  try{
-
-    if(navigator.share){
-
-      await navigator.share({
-        title:'Тест личности',
-        url
-      });
-
-    }else{
-
-      await navigator.clipboard.writeText(url);
-
-    }
-
-  }catch(e){}
+ try{
+  if(navigator.share){
+   await navigator.share({
+    title:'Тест личности',
+    url
+   });
+  }else{
+   await navigator.clipboard.writeText(url);
+  }
+ }catch(e){}
 }
 
 home();
