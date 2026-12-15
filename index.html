@@ -3,7 +3,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Тест личности</title>
 
 <style>
@@ -14,248 +14,196 @@
 body {
   margin: 0;
   min-height: 100dvh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  background: linear-gradient(130deg,
+    #19002e, #512da8, #0077b6, #a21caf);
   color: white;
-  background: linear-gradient(125deg,
-    #14002e, #512da8, #0077b6, #a21caf);
-  background-size: 400% 400%;
-  animation: gradient 12s ease infinite;
-  overflow-x: hidden;
+  font: 16px system-ui, sans-serif;
+  display: grid;
+  place-items: center;
 }
 
-@keyframes gradient {
-  0%,100% {background-position:0% 50%}
-  50% {background-position:100% 50%}
-}
-
-.card {
-  width: 92%;
-  max-width: 440px;
-  padding: 32px 24px;
-  border-radius: 28px;
-  background: #ffffff13;
-  border: 1px solid #ffffff30;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 20px 70px #0005;
+main {
+  position: relative;
+  z-index: 2;
+  width: min(92%, 440px);
+  padding: 28px;
   text-align: center;
+  background: #ffffff16;
+  border: 1px solid #ffffff30;
+  border-radius: 26px;
+  box-shadow: 0 20px 60px #0005;
 }
 
-h1 {
-  font-size: 29px;
-  line-height: 1.25;
+button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0;
+  border: 1px solid #ffffff30;
+  border-radius: 14px;
+  background: #ffffff19;
+  color: white;
+  font: 600 16px system-ui;
+  cursor: pointer;
 }
 
-h2 {
-  font-size: 21px;
-  line-height: 1.4;
+button.primary {
+  background: linear-gradient(90deg,
+    #7c3aed, #ec4899);
+}
+
+small {
+  color: #ddd;
 }
 
 p {
   line-height: 1.6;
-  color: #ded8ef;
 }
 
-button {
+/* ДВИЖУЩИЙСЯ ФОН */
+
+#matrix {
+  position: fixed;
+  inset: 0;
   width: 100%;
-  padding: 17px;
-  margin-top: 12px;
-  border: none;
-  border-radius: 16px;
-  background: linear-gradient(100deg,
-    #7c3aed, #ec4899);
-  color: white;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: .2s;
-  -webkit-tap-highlight-color: transparent;
-}
-
-button:active {
-  transform: scale(.97);
-}
-
-button:disabled {
-  opacity: .6;
-}
-
-.secondary {
-  background: #ffffff12;
-  border: 1px solid #ffffff30;
-}
-
-.small {
-  font-size: 12px;
-  color: #bcb5ce;
-  margin: 18px 0;
-}
-
-.progress {
-  height: 6px;
-  background: #ffffff20;
-  border-radius: 20px;
-  overflow: hidden;
-  margin: 22px 0;
-}
-
-.bar {
   height: 100%;
-  background: linear-gradient(90deg,
-    #00eaff, #ff0080);
-  transition: width .3s ease;
-}
-
-.comment {
-  color: #ffe66d;
-  min-height: 22px;
-  margin-top: 16px;
-  font-size: 14px;
+  display: none;
+  pointer-events: none;
 }
 
 body.dark {
   background: #000;
+}
+
+body.dark #matrix {
+  display: block;
+}
+
+body.dark main {
+  background: #0009;
+  border: 1px solid #70202a;
+  border-radius: 4px;
+  box-shadow: 0 0 70px #a0002033;
+  font-family: monospace;
+}
+
+body.dark button {
+  border-radius: 3px;
+  font-family: monospace;
+}
+
+body.dark h1 {
+  color: #ff4050;
+  letter-spacing: 3px;
+}
+
+body.dark small {
+  color: #eee;
+}
+
+/* ЗАТУХАНИЕ ЭКРАНА */
+
+#veil {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+}
+
+body.dark #veil {
+  animation: fade 3s ease-in-out infinite;
+}
+
+body.dark:after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 85px #d0003055;
+  animation: glow 3s infinite;
+}
+
+body.black #veil {
+  opacity: 1;
   animation: none;
 }
 
-body.dark .card {
-  background: transparent;
-  border: none;
+body.black main {
+  z-index: 4;
+  background: none;
+  border: 0;
   box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
 }
 
-.warning {
-  display: block;
-  width: 115px;
-  height: 115px;
-  margin: 25px auto;
-  color: #ff2038;
-  animation: pulse 1.3s ease-in-out infinite;
-  filter: drop-shadow(0 0 22px #ff003366);
-}
-
-@keyframes pulse {
-  0%,100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: .5;
-    transform: scale(.95);
-  }
-}
-
-.danger {
-  color: #ff2038;
-  text-shadow: 0 0 22px #ff003366;
-  letter-spacing: 2px;
-}
-
-.system {
-  color: #ff2038;
-  font-family: monospace;
-  letter-spacing: 4px;
-  font-size: 11px;
-}
-
-.terminal {
-  margin-top: 20px;
-  background: #030805;
-  border: 1px solid #123b25;
-  border-radius: 10px;
-  padding: 15px;
-  min-height: 145px;
-  text-align: left;
-  font: 12px/1.9 monospace;
-  color: #00ff88;
-  overflow-wrap: anywhere;
-}
-
-.dark .bar {
-  background: #ff2038;
-  box-shadow: 0 0 15px #ff2038;
-}
-
-.percent {
-  color: #ff2038;
-  font: bold 32px monospace;
-}
-
-.exit {
-  background: transparent;
-  color: #aaa;
-  font-size: 13px;
-  font-weight: normal;
-}
-
-.red {
-  background: #bd0028;
-}
-
-.final-title {
-  font-size: 42px;
-  font-weight: 900;
-  letter-spacing: -1px;
-  animation: appear .5s ease;
-}
-
-@keyframes appear {
-  from {
+@keyframes fade {
+  0%, 100% {
     opacity: 0;
-    transform: scale(.7);
   }
-  to {
-    opacity: 1;
-    transform: scale(1);
+
+  50% {
+    opacity: .42;
   }
 }
 
-.laugh {
-  font-size: 85px;
-  animation: laughMotion .7s ease-in-out infinite;
+@keyframes glow {
+  50% {
+    opacity: .25;
+  }
 }
 
-@keyframes laughMotion {
-  0%,100% {transform: rotate(-6deg)}
-  50% {transform: rotate(6deg) scale(1.06)}
+/* ШКАЛА ЗАГРУЗКИ */
+
+.track {
+  height: 5px;
+  background: #32151b;
+  margin: 18px 0;
+}
+
+.bar {
+  height: 100%;
+  background: #ff3045;
+  transition: width .2s;
+}
+
+.hood {
+  width: 190px;
+  height: 190px;
+  filter: drop-shadow(0 0 20px #e00035);
 }
 
 .signature {
-  margin-top: 32px;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 2px;
-  color: #ffffff70;
+  opacity: .65;
+  margin-top: 24px;
 }
+
+/* КОНФЕТТИ */
 
 .confetti {
   position: fixed;
-  top: -20px;
-  z-index: 999;
+  top: -15px;
+  width: 8px;
+  height: 12px;
   pointer-events: none;
-  animation: fall linear forwards;
+  animation: fall 3s linear forwards;
+  z-index: 5;
 }
 
 @keyframes fall {
   to {
-    transform: translateY(115vh) rotate(720deg);
-    opacity: .2;
+    transform: translateY(110vh) rotate(720deg);
   }
-}
-
-[hidden] {
-  display: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *, *:after {
     animation: none !important;
     transition: none !important;
   }
+
   .confetti {
     display: none;
   }
@@ -265,9 +213,14 @@ body.dark .card {
 
 <body>
 
-<main class="card" id="app"></main>
+<canvas id="matrix" aria-hidden="true"></canvas>
 
-<audio id="fallbackAudio"
+<div id="veil"></div>
+
+<main id="app"></main>
+
+<audio
+  id="audio"
   src="./laugh.mp3"
   preload="auto"
   playsinline>
@@ -275,159 +228,91 @@ body.dark .card {
 
 <script>
 
-const app = document.getElementById("app");
-const fallbackAudio =
-  document.getElementById("fallbackAudio");
+const app = document.querySelector('#app');
+const canvas = document.querySelector('#matrix');
+const ctx = canvas.getContext('2d');
+const audio = document.querySelector('#audio');
 
-let current = 0;
+let q = 0;
 let timer;
+let stream;
+let ac;
+let buffer;
+let loading;
+let source;
+let done = false;
 let busy = false;
-let finished = false;
 
-let audioContext = null;
-let laughBuffer = null;
-let laughSource = null;
-let loadingAudio = null;
+const reduced = matchMedia(
+  '(prefers-reduced-motion: reduce)'
+).matches;
 
-/* НОВАЯ АУДИОСИСТЕМА */
+/* АУДИОСИСТЕМА */
 
-function initAudio() {
+function unlock() {
   try {
-    const Audio = window.AudioContext ||
+    const A = window.AudioContext ||
       window.webkitAudioContext;
 
-    if (!audioContext && Audio) {
-      audioContext = new Audio();
+    if (!A) return;
+
+    ac ||= new A();
+
+    ac.resume().catch(() => {});
+
+    if (!buffer && !loading) {
+
+      loading = fetch('./laugh.mp3')
+
+        .then(r => {
+          if (!r.ok) throw Error();
+          return r.arrayBuffer();
+        })
+
+        .then(b => ac.decodeAudioData(b))
+
+        .then(b => buffer = b)
+
+        .catch(() => {})
+
+        .finally(() => loading = null);
     }
 
-    if (!audioContext) return;
-
-    if (audioContext.state !== "running") {
-      audioContext.resume().catch(() => {});
-    }
-
-    if (!laughBuffer && !loadingAudio) {
-      loadingAudio = fetch("./laugh.mp3")
-        .then(response => {
-          if (!response.ok) {
-            throw new Error("Audio loading failed");
-          }
-          return response.arrayBuffer();
-        })
-        .then(data => audioContext.decodeAudioData(data))
-        .then(buffer => {
-          laughBuffer = buffer;
-        })
-        .catch(error => {
-          console.log("Audio error:", error);
-        })
-        .finally(() => {
-          loadingAudio = null;
-        });
-    }
-
-  } catch(error) {
-    console.log(error);
-  }
-}
-
-function stopLaugh() {
-  if (laughSource) {
-    try {
-      laughSource.stop();
-    } catch(e) {}
-
-    laughSource = null;
-  }
-
-  fallbackAudio.pause();
-
-  try {
-    fallbackAudio.currentTime = 0;
   } catch(e) {}
 }
 
-async function playLaugh() {
-  stopLaugh();
-
-  const replay =
-    document.getElementById("replaySound");
+function stopAudio() {
 
   try {
-    if (audioContext && laughBuffer) {
+    source?.stop();
+  } catch(e) {}
 
-      if (audioContext.state !== "running") {
-        audioContext.resume().catch(() => {});
-      }
+  source = null;
 
-      if (audioContext.state === "running") {
-
-        laughSource =
-          audioContext.createBufferSource();
-
-        const gain = audioContext.createGain();
-
-        laughSource.buffer = laughBuffer;
-        gain.gain.value = .8;
-
-        laughSource.connect(gain);
-        gain.connect(audioContext.destination);
-
-        laughSource.start(0);
-
-        return;
-      }
-    }
-
-    fallbackAudio.volume = .8;
-    fallbackAudio.currentTime = 0;
-
-    await fallbackAudio.play();
-
-  } catch(error) {
-
-    if (replay) {
-      replay.hidden = false;
-    }
-
-    console.log("Playback blocked:", error);
-  }
+  audio.pause();
+  audio.currentTime = 0;
 }
 
-function sound(freq = 440, duration = .12) {
-  try {
-    if (!audioContext) return;
+async function laugh() {
 
-    if (audioContext.state !== "running") {
+  stopAudio();
+
+  try {
+
+    if (ac?.state === 'running' && buffer) {
+
+      source = ac.createBufferSource();
+
+      source.buffer = buffer;
+
+      source.connect(ac.destination);
+
+      source.start();
+
       return;
     }
 
-    const osc =
-      audioContext.createOscillator();
-
-    const gain =
-      audioContext.createGain();
-
-    osc.type = "sine";
-    osc.frequency.value = freq;
-
-    gain.gain.setValueAtTime(
-      .018, audioContext.currentTime
-    );
-
-    gain.gain.exponentialRampToValueAtTime(
-      .001,
-      audioContext.currentTime + duration
-    );
-
-    osc.connect(gain);
-    gain.connect(audioContext.destination);
-
-    osc.start();
-
-    osc.stop(
-      audioContext.currentTime + duration
-    );
+    await audio.play();
 
   } catch(e) {}
 }
@@ -435,420 +320,473 @@ function sound(freq = 440, duration = .12) {
 /* ВОПРОСЫ */
 
 const questions = [
-  ["Ты считаешь себя умным?",
-    ["Конечно", "Иногда", "Без комментариев"]],
 
-  ["Что ты обычно делаешь ночью?",
-    ["Сплю", "Сижу в TikTok", "Ем"]],
+  [
+    'Ты считаешь себя умным?',
+    'Конечно',
+    'Иногда',
+    'Без комментариев'
+  ],
 
-  ["Ты доверяешь своей интуиции?",
-    ["Всегда", "Иногда", "Никогда"]],
+  [
+    'Что ты обычно делаешь ночью?',
+    'Сплю',
+    'Сижу в TikTok',
+    'Ем'
+  ],
 
-  ["Ты умеешь хранить секреты?",
-    ["Да", "Нет", "Смотря какие"]],
+  [
+    'Ты доверяешь своей интуиции?',
+    'Всегда',
+    'Иногда',
+    'Никогда'
+  ],
 
-  ["Ты уверен в своих ответах?",
-    ["На 100%", "Не совсем", "Наверное"]]
-];
+  [
+    'Ты умеешь хранить секреты?',
+    'Да',
+    'Нет',
+    'Смотря какие'
+  ],
 
-const comments = [
-  "Интересный ответ...",
-  "Отлично!",
-  "Так отвечают не все.",
-  "Продолжаем...",
-  "Очень необычно!"
+  [
+    'Ты уверен в своих ответах?',
+    'На 100%',
+    'Не совсем',
+    'Наверное'
+  ]
+
 ];
 
 function stop() {
   clearTimeout(timer);
+  clearInterval(stream);
 }
 
-function warningIcon() {
-  return `
-    <svg class="warning"
-      viewBox="0 0 100 100"
-      aria-hidden="true">
-
-      <path d="M50 8 L94 88 H6 Z"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="6"
-        stroke-linejoin="round"/>
-
-      <path d="M50 32 V57"
-        stroke="currentColor"
-        stroke-width="8"
-        stroke-linecap="round"/>
-
-      <circle cx="50" cy="72"
-        r="4" fill="currentColor"/>
-
-    </svg>
-  `;
-}
+/* ГЛАВНЫЙ ЭКРАН */
 
 function home() {
+
   stop();
-  stopLaugh();
+  stopAudio();
 
-  current = 0;
+  document.body.className = '';
+
+  q = 0;
+  done = false;
   busy = false;
-  finished = false;
 
-  document.querySelectorAll(".confetti")
-    .forEach(c => c.remove());
-
-  document.body.classList.remove("dark");
-
-  document.title = "Тест личности";
+  document.title = 'Тест личности';
 
   app.innerHTML = `
-    <div class="small">ТЕСТ ЛИЧНОСТИ</div>
 
-    <h1>Насколько хорошо ты знаешь себя?</h1>
+    <small>ТЕСТ ЛИЧНОСТИ</small>
 
-    <p>Ответь на 5 простых вопросов
-    и узнай больше о своей личности.</p>
+    <h1>
+      Насколько хорошо ты знаешь себя?
+    </h1>
 
-    <button onclick="start()">
+    <p>Ответь на 5 простых вопросов.</p>
+
+    <button class="primary"
+      onclick="unlock();question()">
       Начать тест
     </button>
 
-    <div class="small">
-      5 вопросов · Развлечение
-    </div>
+    <small>5 вопросов · Развлечение</small>
+
   `;
 }
 
-function start() {
-  initAudio();
-  sound(600);
-  question();
-}
-
 function question() {
+
   busy = false;
 
-  const q = questions[current];
-
   app.innerHTML = `
-    <div class="small">
-      Вопрос ${current + 1} из 5
-    </div>
 
-    <div class="progress">
-      <div class="bar"
-        style="width:${(current + 1)*20}%">
-      </div>
-    </div>
+    <small>Вопрос ${q+1} из 5</small>
 
-    <h1>${q[0]}</h1>
+    <h2>${questions[q][0]}</h2>
 
-    ${q[1].map(a => `
-      <button class="secondary"
-        onclick="next()">${a}</button>
-    `).join("")}
+    ${questions[q].slice(1).map(a => `
 
-    <div class="comment" id="comment"></div>
+      <button onclick="next()">
+        ${a}
+      </button>
+
+    `).join('')}
+
   `;
 }
 
 function next() {
-  if (busy) return;
 
-  initAudio();
+  if (busy) return;
 
   busy = true;
 
-  sound(500 + current * 60);
+  unlock();
 
-  app.querySelectorAll("button")
-    .forEach(b => b.disabled = true);
+  q++;
 
-  document.getElementById("comment")
-    .textContent = comments[current];
-
-  timer = setTimeout(() => {
-    current++;
-
-    if (current < questions.length) {
-      question();
-    } else {
-      blackout();
-    }
-  }, 400);
+  if (q < 5) {
+    question();
+  } else {
+    blackout();
+  }
 }
 
-/* ЧЕРНЫЙ ЭКРАН */
+/* БУКВЫ, ЦИФРЫ И СИМВОЛЫ */
+
+const chars =
+  'ABCDEFGHIJKLMNOPQRSTUVWXYZ' +
+  'abcdefghijklmnopqrstuvwxyz' +
+  '0123456789#$%&@<>[]{}:;+=/';
+
+function matrix() {
+
+  clearInterval(stream);
+
+  const d = Math.min(devicePixelRatio || 1, 2);
+  const w = innerWidth;
+  const h = innerHeight;
+
+  canvas.width = w * d;
+  canvas.height = h * d;
+
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+
+  ctx.fillStyle = '#020602';
+
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.font = '11px monospace';
+
+  function line(y) {
+
+    let s = '';
+
+    for (let i = 0; i < Math.ceil(w/6.6); i++) {
+
+      s += chars[
+        Math.random() * chars.length | 0
+      ];
+    }
+
+    ctx.fillStyle = '#00b83d';
+
+    ctx.fillText(s, 0, y);
+  }
+
+  for (let y = 12; y < h; y += 13) {
+    line(y);
+  }
+
+  if (!reduced) {
+
+    stream = setInterval(() => {
+
+      ctx.drawImage(
+        canvas,
+        0,
+        13*d,
+        canvas.width,
+        canvas.height-13*d,
+        0,
+        0,
+        w,
+        h-13
+      );
+
+      ctx.fillStyle = '#020602';
+
+      ctx.fillRect(0, h-13, w, 13);
+
+      line(h-2);
+
+    }, 35);
+  }
+}
+
+/* СИЛУЭТ В КАПЮШОНЕ */
+
+const hood = `
+
+<svg class="hood"
+  viewBox="0 0 200 200"
+  aria-hidden="true">
+
+  <path
+    d="M8 200
+       Q15 145 65 132
+       Q35 98 60 49
+       Q78 15 100 5
+       Q122 15 140 49
+       Q165 98 135 132
+       Q185 145 192 200Z"
+    fill="#080808"
+    stroke="#8e2430"
+    stroke-width="2"
+  />
+
+  <path
+    d="M100 18
+       Q61 48 53 99
+       L100 151
+       L147 99
+       Q139 48 100 18"
+    fill="#222"
+  />
+
+  <path
+    d="M100 55
+       Q65 62 65 98
+       L100 137
+       L135 98
+       Q135 62 100 55"
+    fill="#000"
+  />
+
+  <path
+    d="M73 87 L96 98 L78 96Z
+       M127 87 L104 98 L122 96Z"
+    fill="#ff1738"
+  />
+
+</svg>
+
+`;
+
+const exit = `
+  <button onclick="early()">
+    Завершить
+  </button>
+`;
+
+const mark = `
+  <small>Художественная симуляция</small>
+`;
+
+/* ЧЁРНЫЙ ЭКРАН */
 
 function blackout() {
-  document.body.classList.add("dark");
 
-  app.innerHTML = `
-    <button class="exit" onclick="reveal()">
-      Завершить
-    </button>
-  `;
+  document.body.className = 'dark black';
 
-  timer = setTimeout(alertScreen, 800);
+  app.innerHTML = mark + exit;
+
+  timer = setTimeout(scan, 700);
 }
 
-function alertScreen() {
-  sound(160, .4);
-
-  app.innerHTML = `
-    ${warningIcon()}
-
-    <h1 class="danger">ВЫ ВЗЛОМАНЫ</h1>
-
-    <p>Обнаружена неизвестная операция</p>
-
-    <div class="small">
-      Демонстрационная симуляция
-    </div>
-
-    <button class="exit" onclick="reveal()">
-      Завершить
-    </button>
-  `;
-
-  timer = setTimeout(scan, 2000);
-}
-
-/* ЗАГРУЗКА */
+/* ERROR 404 */
 
 function scan() {
+
+  document.body.className = 'dark';
+
+  matrix();
+
   app.innerHTML = `
-    <div class="system">SYSTEM PROCESS</div>
 
-    <h1 class="danger">ОБРАБОТКА</h1>
+    ${mark}
 
-    <div class="terminal" id="terminal"></div>
+    ${hood}
 
-    <div class="progress">
-      <div class="bar" id="bar"
-        style="width:0%"></div>
+    <h1>ERROR-404</h1>
+
+    <p>Обработка виртуальных данных</p>
+
+    <div class="track">
+
+      <div class="bar" id="bar"></div>
+
     </div>
 
-    <div class="percent" id="percent">0%</div>
+    <p id="percent">0%</p>
 
-    <div class="small">
-      Демонстрационные данные
-    </div>
+    ${exit}
 
-    <button class="exit" onclick="reveal()">
-      Завершить
-    </button>
   `;
 
-  const steps = [
-    [12, "Initializing environment..."],
-    [37, "Virtual connection established"],
-    [58, "Checking test packages..."],
-    [84, "Processing sample data..."],
-    [99, "Awaiting confirmation..."]
-  ];
-
-  let i = 0;
+  let start = performance.now();
 
   function tick() {
-    const bar = document.getElementById("bar");
 
-    const percent =
-      document.getElementById("percent");
+    if (done) return;
 
-    if (!bar || !percent) return;
+    let p = Math.min(
+      99,
+      Math.floor(
+        (performance.now()-start)/55
+      )
+    );
 
-    const step = steps[i];
+    document.querySelector('#bar')
+      .style.width = p + '%';
 
-    bar.style.width = step[0] + "%";
-    percent.textContent = step[0] + "%";
+    document.querySelector('#percent')
+      .textContent = p + '%';
 
-    const line = document.createElement("div");
+    if (p < 99) {
 
-    line.textContent = "> " + step[1];
+      timer = setTimeout(tick, 80);
 
-    document.getElementById("terminal")
-      .appendChild(line);
-
-    sound(350 + i * 80, .08);
-
-    i++;
-
-    if (i < steps.length) {
-      timer = setTimeout(tick, 800);
     } else {
-      timer = setTimeout(consent, 1000);
+
+      timer = setTimeout(choice, 500);
     }
   }
 
-  timer = setTimeout(tick, 800);
+  tick();
 }
 
 /* ВЫБОР */
 
-function consent() {
-  sound(200, .3);
+function choice() {
 
   app.innerHTML = `
-    ${warningIcon()}
 
-    <h1 class="danger">ОПЕРАЦИЯ ЗАВЕРШЕНА</h1>
+    ${mark}
 
-    <h2>Вы согласны передать все данные?</h2>
+    ${hood}
 
-    <button class="red" onclick="reveal()">
+    <h1>ERROR-404</h1>
+
+    <p>Виртуальная операция завершена.</p>
+
+    <h3>Продолжить сценарий?</h3>
+
+    <button onclick="unlock();reveal()">
       ДА
     </button>
 
-    <button class="secondary"
-      onclick="refuse()">
+    <button onclick="unlock();early()">
       НЕТ
     </button>
 
-    <div class="small">
-      Симуляция. Реальные данные не передаются.
-    </div>
+    ${exit}
 
-    <button class="exit" onclick="reveal()">
-      Завершить
-    </button>
   `;
 
-  timer = setTimeout(reveal, 12000);
+  timer = setTimeout(reveal, 8000);
 }
 
-function refuse() {
-  stop();
-  initAudio();
-  sound(180, .3);
+/* А УЖЕ ПОЗДНО */
+
+function early() {
+
+  clearTimeout(timer);
+
+  unlock();
 
   app.innerHTML = `
-    <h1 class="danger">ОТЛИЧНО!</h1>
 
-    <h2>Мы знали, что ты выберешь «НЕТ».</h2>
+    ${mark}
 
-    <p>Поэтому твои виртуальные данные
-    якобы уже у нас.</p>
+    <h1>А уже поздно 😱</h1>
 
-    <button class="red" onclick="reveal()">
-      ЧТООО?!
+    <p>Шутка!</p>
+
+    <button onclick="reveal()">
+      Выйти сейчас
     </button>
 
-    <button class="exit" onclick="reveal()">
-      Завершить
-    </button>
   `;
 
-  timer = setTimeout(reveal, 1800);
+  timer = setTimeout(reveal, 850);
 }
 
 /* ФИНАЛ */
 
 function reveal() {
-  if (finished) return;
 
-  finished = true;
+  if (done) return;
+
+  done = true;
 
   stop();
-  initAudio();
 
-  document.body.classList.remove("dark");
-  document.title = "Попался!";
+  document.body.className = '';
+
+  document.title = 'Попался!';
 
   app.innerHTML = `
-    <div class="laugh">🤣</div>
 
-    <h1 class="final-title">ПОПАЛСЯ!</h1>
+    <div style="font-size:75px">🤣</div>
+
+    <h1>ПОПАЛСЯ!</h1>
 
     <h2>ЭТО БЫЛ ПРАНК!</h2>
 
-    <p>Никто тебя не взломал.
-    Никакие личные данные не собирались.</p>
+    <p>
+      Никто тебя не взломал.
+      Личные данные не собирались.
+    </p>
 
-    <button onclick="share()">
+    <button class="primary"
+      onclick="share()">
       Подколоть друга
     </button>
 
-    <button class="secondary"
-      onclick="home()">
+    <button onclick="home()">
       Пройти ещё раз
     </button>
 
-    <button id="replaySound"
-      class="secondary"
-      onclick="initAudio(); playLaugh()">
+    <button onclick="unlock();laugh()">
       Воспроизвести смех
     </button>
 
-    <p id="status"></p>
+    <div class="signature">
+      kian_studia
+    </div>
 
-    <div class="signature">kian_studia</div>
   `;
 
-  playLaugh();
-  confetti();
-}
+  laugh();
 
-/* КОНФЕТТИ */
+  if (!reduced) {
 
-function confetti() {
-  if (window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches) return;
+    for (let i = 0; i < 90; i++) {
 
-  const colors = [
-    "#ff0080", "#00eaff", "#ffe600",
-    "#a855f7", "#00ff88", "#ffffff"
-  ];
+      let c = document.createElement('i');
 
-  for (let i = 0; i < 110; i++) {
-    const c = document.createElement("div");
+      c.className = 'confetti';
 
-    c.className = "confetti";
+      c.style.left =
+        Math.random()*100 + 'vw';
 
-    c.style.left =
-      Math.random()*100 + "vw";
+      c.style.background =
+        `hsl(${Math.random()*360},90%,60%)`;
 
-    c.style.width = "8px";
-    c.style.height = "12px";
+      c.style.animationDelay =
+        Math.random()*.6 + 's';
 
-    c.style.background =
-      colors[i % colors.length];
+      document.body.append(c);
 
-    c.style.animationDuration =
-      2 + Math.random()*3 + "s";
-
-    c.style.animationDelay =
-      Math.random()*.6 + "s";
-
-    document.body.appendChild(c);
-
-    setTimeout(() => c.remove(), 6000);
+      setTimeout(() => c.remove(), 4000);
+    }
   }
 }
 
 /* ПОДЕЛИТЬСЯ */
 
 async function share() {
-  const url =
+
+  let url =
     location.origin + location.pathname;
 
   try {
+
     if (navigator.share) {
 
       await navigator.share({
-        title: "Тест личности",
-        text: "Попробуй пройти этот тест!",
-        url: url
+        title: 'Тест личности',
+        url
       });
 
     } else {
 
       await navigator.clipboard.writeText(url);
-
-      document.getElementById("status")
-        .textContent = "Ссылка скопирована!";
     }
 
   } catch(e) {}
