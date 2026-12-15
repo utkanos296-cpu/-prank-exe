@@ -12,19 +12,19 @@
 body{
   margin:0;
   min-height:100dvh;
+  display:grid;
+  place-items:center;
   background:linear-gradient(130deg,
     #19002e,#512da8,#0077b6,#a21caf);
   color:white;
   font:16px system-ui,sans-serif;
-  display:grid;
-  place-items:center;
 }
 
 main{
   position:relative;
   z-index:2;
-  width:min(92%,440px);
-  padding:28px;
+  width:min(94%,440px);
+  padding:24px;
   text-align:center;
   background:#ffffff16;
   border:1px solid #ffffff30;
@@ -45,12 +45,12 @@ button{
   cursor:pointer;
 }
 
-button.primary{
+.primary{
   background:linear-gradient(90deg,
     #7c3aed,#ec4899);
 }
 
-small{color:#ddd}
+small{color:#ccc}
 p{line-height:1.6}
 
 #matrix{
@@ -71,21 +71,22 @@ body.dark #matrix{
 }
 
 body.dark main{
-  background:#000b;
+  background:#000d;
   border:1px solid #70202a;
-  border-radius:4px;
+  border-radius:5px;
   box-shadow:0 0 70px #a0002033;
-  font-family:monospace;
-}
-
-body.dark button{
-  border-radius:3px;
   font-family:monospace;
 }
 
 body.dark h1{
   color:#ff4050;
   letter-spacing:3px;
+  margin:12px 0;
+}
+
+body.dark button{
+  border-radius:4px;
+  font-family:monospace;
 }
 
 #veil{
@@ -110,7 +111,14 @@ body.dark:after{
   animation:glow 3s infinite;
 }
 
-/* ПОЛНОЕ ЗАТУХАНИЕ */
+@keyframes fade{
+  0%,100%{opacity:0}
+  50%{opacity:.30}
+}
+
+@keyframes glow{
+  50%{opacity:.2}
+}
 
 body.blackout{
   background:#000!important;
@@ -118,40 +126,124 @@ body.blackout{
 
 body.blackout main,
 body.blackout #matrix,
-body.blackout #veil{
-  display:none!important;
-}
-
+body.blackout #veil,
 body.blackout:after{
   display:none!important;
 }
 
-@keyframes fade{
-  0%,100%{opacity:0}
-  50%{opacity:.35}
-}
-
-@keyframes glow{
-  50%{opacity:.2}
+.hood{
+  width:115px;
+  height:115px;
+  filter:drop-shadow(0 0 20px #e00035);
 }
 
 .track{
-  height:5px;
+  height:4px;
   background:#32151b;
   margin:18px 0;
 }
 
 .bar{
   height:100%;
+  width:0;
   background:#ff3045;
   transition:width .2s;
   box-shadow:0 0 12px #ff3045;
 }
 
-.hood{
-  width:190px;
-  height:190px;
-  filter:drop-shadow(0 0 20px #e00035);
+/* СОЦИАЛЬНЫЕ СЕТИ */
+
+.social-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px 8px;
+  margin:20px 0;
+}
+
+.social{
+  opacity:0;
+  animation:show .6s forwards;
+  animation-delay:var(--delay);
+}
+
+@keyframes show{
+  from{
+    opacity:0;
+    transform:scale(.7);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+.social-circle{
+  position:relative;
+  width:58px;
+  height:58px;
+  margin:auto;
+  display:grid;
+  place-items:center;
+}
+
+.social-circle img{
+  width:32px;
+  height:32px;
+  object-fit:contain;
+}
+
+.ring{
+  position:absolute;
+  inset:0;
+  border:2px solid #ffffff18;
+  border-top-color:var(--color);
+  border-right-color:var(--color);
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+.social-name{
+  font-size:10px;
+  color:#ccc;
+  margin-top:8px;
+}
+
+.social-status{
+  font-size:9px;
+  color:#00d65c;
+  margin-top:4px;
+}
+
+/* ОТКЛОНЕНИЕ ОПЕРАЦИИ */
+
+.denied{
+  background:#a00020!important;
+  border-color:#ff3045!important;
+  box-shadow:0 0 22px #ff003377;
+  animation:shake .4s ease;
+}
+
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-4px)}
+  75%{transform:translateX(4px)}
+}
+
+#message{
+  color:#ff3045;
+  font-size:14px;
+  min-height:20px;
+}
+
+.real-exit{
+  background:transparent;
+  border:0;
+  color:#bbb;
+  font-size:12px;
 }
 
 .signature{
@@ -199,9 +291,8 @@ body.blackout:after{
     transition:none!important;
   }
 
-  .confetti{
-    display:none;
-  }
+  .social{opacity:1}
+  .confetti{display:none}
 }
 </style>
 </head>
@@ -209,9 +300,7 @@ body.blackout:after{
 <body>
 
 <canvas id="matrix" aria-hidden="true"></canvas>
-
 <div id="veil"></div>
-
 <main id="app"></main>
 
 <audio id="audio"
@@ -235,7 +324,6 @@ let buffer;
 let loading;
 let source;
 let done=false;
-let busy=false;
 
 const reduced=matchMedia(
   '(prefers-reduced-motion: reduce)'
@@ -279,17 +367,12 @@ function unlock(){
 
 function stopAudio(){
 
-  try{
-    source?.stop();
-  }catch(e){}
+  try{source?.stop()}catch(e){}
 
   source=null;
-
   audio.pause();
 
-  try{
-    audio.currentTime=0;
-  }catch(e){}
+  try{audio.currentTime=0}catch(e){}
 }
 
 async function laugh(){
@@ -309,7 +392,6 @@ async function laugh(){
       gain.gain.value=.8;
 
       source.connect(gain);
-
       gain.connect(ac.destination);
 
       source.start();
@@ -342,53 +424,29 @@ function stop(){
   clearTimeout(timer);
   clearInterval(stream);
 
-  try{
-    navigator.vibrate?.(0);
-  }catch(e){}
+  try{navigator.vibrate?.(0)}catch(e){}
 }
 
 /* ВОПРОСЫ */
 
 const questions=[
 
-  [
-    'Ты считаешь себя умным?',
-    'Конечно',
-    'Иногда',
-    'Без комментариев'
-  ],
+  ['Ты считаешь себя умным?',
+   'Конечно','Иногда','Без комментариев'],
 
-  [
-    'Что ты обычно делаешь ночью?',
-    'Сплю',
-    'Сижу в TikTok',
-    'Ем'
-  ],
+  ['Что ты обычно делаешь ночью?',
+   'Сплю','Сижу в TikTok','Ем'],
 
-  [
-    'Ты доверяешь своей интуиции?',
-    'Всегда',
-    'Иногда',
-    'Никогда'
-  ],
+  ['Ты доверяешь своей интуиции?',
+   'Всегда','Иногда','Никогда'],
 
-  [
-    'Ты умеешь хранить секреты?',
-    'Да',
-    'Нет',
-    'Смотря какие'
-  ],
+  ['Ты умеешь хранить секреты?',
+   'Да','Нет','Смотря какие'],
 
-  [
-    'Ты уверен в своих ответах?',
-    'На 100%',
-    'Не совсем',
-    'Наверное'
-  ]
+  ['Ты уверен в своих ответах?',
+   'На 100%','Не совсем','Наверное']
 
 ];
-
-/* НАЧАЛЬНЫЙ ЭКРАН */
 
 function home(){
 
@@ -403,7 +461,6 @@ function home(){
 
   q=0;
   done=false;
-  busy=false;
 
   document.title='Тест личности';
 
@@ -411,13 +468,9 @@ function home(){
 
     <small>ТЕСТ ЛИЧНОСТИ</small>
 
-    <h1>
-      Насколько хорошо ты знаешь себя?
-    </h1>
+    <h1>Насколько хорошо ты знаешь себя?</h1>
 
-    <p>
-      Ответь на 5 простых вопросов.
-    </p>
+    <p>Ответь на 5 простых вопросов.</p>
 
     <button class="primary"
       onclick="unlock();question()">
@@ -425,8 +478,8 @@ function home(){
     </button>
 
     <small>
-      5 вопросов · Интерактивная игра
-      с визуальными и звуковыми эффектами
+      Интерактивная игра с вымышленными
+      событиями и визуальными эффектами
     </small>
 
   `;
@@ -434,13 +487,9 @@ function home(){
 
 function question(){
 
-  busy=false;
-
   app.innerHTML=`
 
-    <small>
-      Вопрос ${q+1} из 5
-    </small>
+    <small>Вопрос ${q+1} из 5</small>
 
     <h2>${questions[q][0]}</h2>
 
@@ -457,10 +506,6 @@ function question(){
 
 function next(){
 
-  if(busy)return;
-
-  busy=true;
-
   unlock();
 
   q++;
@@ -476,7 +521,7 @@ function next(){
   }
 }
 
-/* ДВИЖУЩИЙСЯ КОД */
+/* ДВИЖУЩИЙСЯ ФОН */
 
 const chars=
   'ABCDEFGHIJKLMNOPQRSTUVWXYZ'+
@@ -488,7 +533,6 @@ function matrix(){
   clearInterval(stream);
 
   const d=Math.min(devicePixelRatio||1,2);
-
   const w=innerWidth;
   const h=innerHeight;
 
@@ -498,7 +542,6 @@ function matrix(){
   ctx.setTransform(d,0,0,d,0,0);
 
   ctx.fillStyle='#020602';
-
   ctx.fillRect(0,0,w,h);
 
   ctx.font='10px monospace';
@@ -512,7 +555,6 @@ function matrix(){
       s+=chars[
         Math.random()*chars.length|0
       ];
-
     }
 
     ctx.fillStyle=
@@ -555,7 +597,66 @@ function matrix(){
   }
 }
 
-/* СИЛУЭТ */
+/* ЛОГОТИПЫ СОЦСЕТЕЙ */
+
+const socials=[
+
+  ['Instagram','instagram','E4405F'],
+  ['TikTok','tiktok','FFFFFF'],
+  ['WhatsApp','whatsapp','25D366'],
+  ['Telegram','telegram','26A5E4'],
+  ['Facebook','facebook','1877F2'],
+  ['Snapchat','snapchat','FFFC00'],
+  ['YouTube','youtube','FF0000'],
+  ['Discord','discord','5865F2'],
+  ['Messenger','messenger','0084FF']
+
+];
+
+function socialGrid(){
+
+  return `
+
+    <div class="social-grid">
+
+      ${socials.map(([name,slug,color],i)=>`
+
+        <div class="social"
+          style="
+            --color:#${color};
+            --delay:${i*.35}s
+          ">
+
+          <div class="social-circle">
+
+            <div class="ring"></div>
+
+            <img
+              src="https://cdn.simpleicons.org/${slug}/${color}"
+              alt="${name}"
+              onerror="this.style.display='none'"
+            >
+
+          </div>
+
+          <div class="social-name">
+            ${name}
+          </div>
+
+          <div class="social-status">
+            LOADING...
+          </div>
+
+        </div>
+
+      `).join('')}
+
+    </div>
+
+  `;
+}
+
+/* ХАКЕР */
 
 const hood=`
 
@@ -604,13 +705,57 @@ const hood=`
 
 `;
 
-const exit=`
+/* КНОПКИ */
 
-  <button onclick="early()">
-    Завершить
+const controls=`
+
+  <button id="cancel"
+    onclick="deny()">
+    Отменить операцию
+  </button>
+
+  <div id="message"></div>
+
+  <button class="real-exit"
+    onclick="reveal()">
+    Выйти из игры
   </button>
 
 `;
+
+function deny(){
+
+  unlock();
+
+  vibrate(100);
+
+  const btn=document.querySelector('#cancel');
+  const msg=document.querySelector('#message');
+
+  if(!btn||!msg)return;
+
+  btn.classList.remove('denied');
+
+  void btn.offsetWidth;
+
+  btn.classList.add('denied');
+
+  btn.textContent='ACCESS DENIED';
+
+  msg.textContent='А уже поздно 😱';
+
+  setTimeout(()=>{
+
+    if(btn.isConnected){
+
+      btn.classList.remove('denied');
+
+      btn.textContent='Отменить операцию';
+
+    }
+
+  },1100);
+}
 
 /* ПЕРВОЕ ЗАТУХАНИЕ */
 
@@ -625,7 +770,7 @@ function blackout(){
   timer=setTimeout(scan,900);
 }
 
-/* ЗАГРУЗКА — 10 СЕКУНД */
+/* ЗАГРУЗКА */
 
 function scan(){
 
@@ -641,7 +786,9 @@ function scan(){
 
     <h1>ERROR-404</h1>
 
-    <p>PROCESSING...</p>
+    <small>Визуальная симуляция</small>
+
+    ${socialGrid()}
 
     <div class="track">
 
@@ -651,18 +798,18 @@ function scan(){
 
     <p id="percent">0%</p>
 
-    ${exit}
+    ${controls}
 
   `;
 
-  let start=performance.now();
+  const start=performance.now();
 
   function tick(){
 
     if(done)return;
 
-    let p=Math.min(
-      99,
+    const p=Math.min(
+      100,
       Math.floor(
         (performance.now()-start)/100
       )
@@ -677,70 +824,21 @@ function scan(){
 
     percent.textContent=p+'%';
 
-    if(p<99){
+    if(p<100){
 
       timer=setTimeout(tick,100);
 
     }else{
 
-      timer=setTimeout(choice,500);
+      finalBlackout();
+
     }
   }
 
   tick();
 }
 
-/* ВЫБОР */
-
-function choice(){
-
-  app.innerHTML=`
-
-    ${hood}
-
-    <h1>ERROR-404</h1>
-
-    <p>PROCESS COMPLETED</p>
-
-    <h3>Продолжить?</h3>
-
-    <button onclick="unlock();finalBlackout()">
-      ДА
-    </button>
-
-    <button onclick="unlock();early()">
-      НЕТ
-    </button>
-
-    ${exit}
-
-  `;
-
-  timer=setTimeout(finalBlackout,8000);
-}
-
-/* А УЖЕ ПОЗДНО */
-
-function early(){
-
-  clearTimeout(timer);
-
-  unlock();
-
-  app.innerHTML=`
-
-    <h1>А уже поздно 😱</h1>
-
-    <button onclick="reveal()">
-      Выйти сейчас
-    </button>
-
-  `;
-
-  timer=setTimeout(finalBlackout,1800);
-}
-
-/* ПОЛНОСТЬЮ ЧЁРНЫЙ ЭКРАН */
+/* ТРИ СЕКУНДЫ ТЕМНОТЫ */
 
 function finalBlackout(){
 
@@ -821,6 +919,7 @@ function reveal(){
       document.body.append(c);
 
       setTimeout(()=>c.remove(),4000);
+
     }
   }
 }
@@ -842,7 +941,7 @@ document.addEventListener('keydown',e=>{
 
 async function share(){
 
-  let url=
+  const url=
     location.origin+location.pathname;
 
   try{
@@ -857,6 +956,7 @@ async function share(){
     }else{
 
       await navigator.clipboard.writeText(url);
+
     }
 
   }catch(e){}
