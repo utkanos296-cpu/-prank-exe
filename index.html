@@ -71,7 +71,7 @@ body.dark #matrix{
 }
 
 body.dark main{
-  background:#0009;
+  background:#000b;
   border:1px solid #70202a;
   border-radius:4px;
   box-shadow:0 0 70px #a0002033;
@@ -86,10 +86,6 @@ body.dark button{
 body.dark h1{
   color:#ff4050;
   letter-spacing:3px;
-}
-
-body.dark small{
-  color:#eee;
 }
 
 #veil{
@@ -110,29 +106,33 @@ body.dark:after{
   position:fixed;
   inset:0;
   pointer-events:none;
-  box-shadow:inset 0 0 85px #d0003055;
+  box-shadow:inset 0 0 100px #d0003055;
   animation:glow 3s infinite;
 }
 
-body.black #veil{
-  opacity:1;
-  animation:none;
+/* ПОЛНОЕ ЗАТУХАНИЕ */
+
+body.blackout{
+  background:#000!important;
 }
 
-body.black main{
-  z-index:4;
-  background:none;
-  border:0;
-  box-shadow:none;
+body.blackout main,
+body.blackout #matrix,
+body.blackout #veil{
+  display:none!important;
+}
+
+body.blackout:after{
+  display:none!important;
 }
 
 @keyframes fade{
   0%,100%{opacity:0}
-  50%{opacity:.42}
+  50%{opacity:.35}
 }
 
 @keyframes glow{
-  50%{opacity:.25}
+  50%{opacity:.2}
 }
 
 .track{
@@ -145,6 +145,7 @@ body.black main{
   height:100%;
   background:#ff3045;
   transition:width .2s;
+  box-shadow:0 0 12px #ff3045;
 }
 
 .hood{
@@ -158,6 +159,21 @@ body.black main{
   letter-spacing:2px;
   opacity:.65;
   margin-top:24px;
+}
+
+.final{
+  animation:appear .8s ease;
+}
+
+@keyframes appear{
+  from{
+    opacity:0;
+    transform:scale(.94);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
 }
 
 .confetti{
@@ -270,7 +286,10 @@ function stopAudio(){
   source=null;
 
   audio.pause();
-  audio.currentTime=0;
+
+  try{
+    audio.currentTime=0;
+  }catch(e){}
 }
 
 async function laugh(){
@@ -285,7 +304,13 @@ async function laugh(){
 
       source.buffer=buffer;
 
-      source.connect(ac.destination);
+      const gain=ac.createGain();
+
+      gain.gain.value=.8;
+
+      source.connect(gain);
+
+      gain.connect(ac.destination);
 
       source.start();
 
@@ -294,6 +319,31 @@ async function laugh(){
 
     await audio.play();
 
+  }catch(e){}
+}
+
+/* ВИБРАЦИЯ */
+
+function vibrate(pattern){
+
+  try{
+
+    if(!reduced&&navigator.vibrate){
+
+      navigator.vibrate(pattern);
+
+    }
+
+  }catch(e){}
+}
+
+function stop(){
+
+  clearTimeout(timer);
+  clearInterval(stream);
+
+  try{
+    navigator.vibrate?.(0);
   }catch(e){}
 }
 
@@ -338,31 +388,6 @@ const questions=[
 
 ];
 
-/* ВИБРАЦИЯ */
-
-function vibrate(pattern){
-
-  try{
-
-    if(!reduced&&navigator.vibrate){
-
-      navigator.vibrate(pattern);
-
-    }
-
-  }catch(e){}
-}
-
-function stop(){
-
-  clearTimeout(timer);
-  clearInterval(stream);
-
-  try{
-    navigator.vibrate?.(0);
-  }catch(e){}
-}
-
 /* НАЧАЛЬНЫЙ ЭКРАН */
 
 function home(){
@@ -371,6 +396,10 @@ function home(){
   stopAudio();
 
   document.body.className='';
+  app.className='';
+
+  document.querySelectorAll('.confetti')
+    .forEach(c=>c.remove());
 
   q=0;
   done=false;
@@ -396,8 +425,8 @@ function home(){
     </button>
 
     <small>
-      5 вопросов · Развлечение
-      с вымышленной сценой компьютерного сбоя
+      5 вопросов · Интерактивная игра
+      с визуальными и звуковыми эффектами
     </small>
 
   `;
@@ -472,13 +501,13 @@ function matrix(){
 
   ctx.fillRect(0,0,w,h);
 
-  ctx.font='11px monospace';
+  ctx.font='10px monospace';
 
   function line(y){
 
     let s='';
 
-    for(let i=0;i<Math.ceil(w/6.6);i++){
+    for(let i=0;i<Math.ceil(w/6);i++){
 
       s+=chars[
         Math.random()*chars.length|0
@@ -486,7 +515,10 @@ function matrix(){
 
     }
 
-    ctx.fillStyle='#00b83d';
+    ctx.fillStyle=
+      Math.random()>.8
+        ?'#00ff55'
+        :'#009c35';
 
     ctx.fillText(s,0,y);
   }
@@ -519,11 +551,11 @@ function matrix(){
 
       line(h-2);
 
-    },35);
+    },30);
   }
 }
 
-/* ХАКЕР */
+/* СИЛУЭТ */
 
 const hood=`
 
@@ -580,20 +612,20 @@ const exit=`
 
 `;
 
-const mark='';
-
-/* ЗАТУХАНИЕ */
+/* ПЕРВОЕ ЗАТУХАНИЕ */
 
 function blackout(){
 
-  document.body.className='dark black';
+  stop();
 
-  app.innerHTML=mark+exit;
+  document.body.className='blackout';
 
-  timer=setTimeout(scan,700);
+  app.innerHTML='';
+
+  timer=setTimeout(scan,900);
 }
 
-/* ЗАГРУЗКА */
+/* ЗАГРУЗКА — 10 СЕКУНД */
 
 function scan(){
 
@@ -605,15 +637,11 @@ function scan(){
 
   app.innerHTML=`
 
-    ${mark}
-
     ${hood}
 
     <h1>ERROR-404</h1>
 
-    <p>
-      Обработка виртуальных данных
-    </p>
+    <p>PROCESSING...</p>
 
     <div class="track">
 
@@ -636,24 +664,26 @@ function scan(){
     let p=Math.min(
       99,
       Math.floor(
-        (performance.now()-start)/80
+        (performance.now()-start)/100
       )
     );
 
-    document.querySelector('#bar')
-      .style.width=p+'%';
+    const bar=document.querySelector('#bar');
+    const percent=document.querySelector('#percent');
 
-    document.querySelector('#percent')
-      .textContent=p+'%';
+    if(!bar||!percent)return;
+
+    bar.style.width=p+'%';
+
+    percent.textContent=p+'%';
 
     if(p<99){
 
-      timer=setTimeout(tick,80);
+      timer=setTimeout(tick,100);
 
     }else{
 
       timer=setTimeout(choice,500);
-
     }
   }
 
@@ -666,17 +696,13 @@ function choice(){
 
   app.innerHTML=`
 
-    ${mark}
-
     ${hood}
 
     <h1>ERROR-404</h1>
 
-    <p>
-      Виртуальная операция завершена.
-    </p>
+    <p>PROCESS COMPLETED</p>
 
-    <h3>Продолжить сценарий?</h3>
+    <h3>Продолжить?</h3>
 
     <button onclick="unlock();finalBlackout()">
       ДА
@@ -711,26 +737,20 @@ function early(){
 
   `;
 
-  timer=setTimeout(finalBlackout,1000);
+  timer=setTimeout(finalBlackout,1800);
 }
 
-/* ДВЕ СЕКУНДЫ ТЕМНОТЫ */
+/* ПОЛНОСТЬЮ ЧЁРНЫЙ ЭКРАН */
 
 function finalBlackout(){
 
   stop();
 
-  document.body.className='dark black';
+  app.innerHTML='';
 
-  app.innerHTML=`
+  document.body.className='blackout';
 
-    <button onclick="reveal()">
-      Выйти сейчас
-    </button>
-
-  `;
-
-  timer=setTimeout(reveal,2000);
+  timer=setTimeout(reveal,3000);
 }
 
 /* ФИНАЛ */
@@ -744,6 +764,8 @@ function reveal(){
   stop();
 
   document.body.className='';
+
+  app.className='final';
 
   document.title='Попался!';
 
@@ -799,10 +821,22 @@ function reveal(){
       document.body.append(c);
 
       setTimeout(()=>c.remove(),4000);
-
     }
   }
 }
+
+/* ВЫХОД ЧЕРЕЗ ESC */
+
+document.addEventListener('keydown',e=>{
+
+  if(e.key==='Escape'&&!done&&
+    (document.body.classList.contains('dark')||
+     document.body.classList.contains('blackout'))){
+
+    reveal();
+
+  }
+});
 
 /* ПОДЕЛИТЬСЯ */
 
@@ -823,7 +857,6 @@ async function share(){
     }else{
 
       await navigator.clipboard.writeText(url);
-
     }
 
   }catch(e){}
