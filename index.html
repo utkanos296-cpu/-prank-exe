@@ -7,205 +7,184 @@
 <title>Тест личности</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100dvh;
+  background:linear-gradient(130deg,
+    #19002e,#512da8,#0077b6,#a21caf);
+  color:white;
+  font:16px system-ui,sans-serif;
+  display:grid;
+  place-items:center;
 }
 
-body {
-  margin: 0;
-  min-height: 100dvh;
-  background: linear-gradient(130deg,
-    #19002e, #512da8, #0077b6, #a21caf);
-  color: white;
-  font: 16px system-ui, sans-serif;
-  display: grid;
-  place-items: center;
+main{
+  position:relative;
+  z-index:2;
+  width:min(92%,440px);
+  padding:28px;
+  text-align:center;
+  background:#ffffff16;
+  border:1px solid #ffffff30;
+  border-radius:26px;
+  box-shadow:0 20px 60px #0005;
 }
 
-main {
-  position: relative;
-  z-index: 2;
-  width: min(92%, 440px);
-  padding: 28px;
-  text-align: center;
-  background: #ffffff16;
-  border: 1px solid #ffffff30;
-  border-radius: 26px;
-  box-shadow: 0 20px 60px #0005;
+button{
+  display:block;
+  width:100%;
+  padding:15px;
+  margin:12px 0;
+  border:1px solid #ffffff30;
+  border-radius:14px;
+  background:#ffffff19;
+  color:white;
+  font:600 16px system-ui;
+  cursor:pointer;
 }
 
-button {
-  display: block;
-  width: 100%;
-  padding: 15px;
-  margin: 12px 0;
-  border: 1px solid #ffffff30;
-  border-radius: 14px;
-  background: #ffffff19;
-  color: white;
-  font: 600 16px system-ui;
-  cursor: pointer;
+button.primary{
+  background:linear-gradient(90deg,
+    #7c3aed,#ec4899);
 }
 
-button.primary {
-  background: linear-gradient(90deg,
-    #7c3aed, #ec4899);
+small{color:#ddd}
+p{line-height:1.6}
+
+#matrix{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:none;
+  pointer-events:none;
 }
 
-small {
-  color: #ddd;
+body.dark{
+  background:#000;
 }
 
-p {
-  line-height: 1.6;
+body.dark #matrix{
+  display:block;
 }
 
-/* ДВИЖУЩИЙСЯ ФОН */
-
-#matrix {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: none;
-  pointer-events: none;
+body.dark main{
+  background:#0009;
+  border:1px solid #70202a;
+  border-radius:4px;
+  box-shadow:0 0 70px #a0002033;
+  font-family:monospace;
 }
 
-body.dark {
-  background: #000;
+body.dark button{
+  border-radius:3px;
+  font-family:monospace;
 }
 
-body.dark #matrix {
-  display: block;
+body.dark h1{
+  color:#ff4050;
+  letter-spacing:3px;
 }
 
-body.dark main {
-  background: #0009;
-  border: 1px solid #70202a;
-  border-radius: 4px;
-  box-shadow: 0 0 70px #a0002033;
-  font-family: monospace;
+body.dark small{
+  color:#eee;
 }
 
-body.dark button {
-  border-radius: 3px;
-  font-family: monospace;
+#veil{
+  position:fixed;
+  inset:0;
+  background:#000;
+  z-index:3;
+  pointer-events:none;
+  opacity:0;
 }
 
-body.dark h1 {
-  color: #ff4050;
-  letter-spacing: 3px;
+body.dark #veil{
+  animation:fade 3s ease-in-out infinite;
 }
 
-body.dark small {
-  color: #eee;
+body.dark:after{
+  content:'';
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  box-shadow:inset 0 0 85px #d0003055;
+  animation:glow 3s infinite;
 }
 
-/* ЗАТУХАНИЕ ЭКРАНА */
-
-#veil {
-  position: fixed;
-  inset: 0;
-  background: #000;
-  z-index: 3;
-  pointer-events: none;
-  opacity: 0;
+body.black #veil{
+  opacity:1;
+  animation:none;
 }
 
-body.dark #veil {
-  animation: fade 3s ease-in-out infinite;
+body.black main{
+  z-index:4;
+  background:none;
+  border:0;
+  box-shadow:none;
 }
 
-body.dark:after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  box-shadow: inset 0 0 85px #d0003055;
-  animation: glow 3s infinite;
+@keyframes fade{
+  0%,100%{opacity:0}
+  50%{opacity:.42}
 }
 
-body.black #veil {
-  opacity: 1;
-  animation: none;
+@keyframes glow{
+  50%{opacity:.25}
 }
 
-body.black main {
-  z-index: 4;
-  background: none;
-  border: 0;
-  box-shadow: none;
+.track{
+  height:5px;
+  background:#32151b;
+  margin:18px 0;
 }
 
-@keyframes fade {
-  0%, 100% {
-    opacity: 0;
-  }
-
-  50% {
-    opacity: .42;
-  }
+.bar{
+  height:100%;
+  background:#ff3045;
+  transition:width .2s;
 }
 
-@keyframes glow {
-  50% {
-    opacity: .25;
-  }
+.hood{
+  width:190px;
+  height:190px;
+  filter:drop-shadow(0 0 20px #e00035);
 }
 
-/* ШКАЛА ЗАГРУЗКИ */
-
-.track {
-  height: 5px;
-  background: #32151b;
-  margin: 18px 0;
+.signature{
+  font-size:11px;
+  letter-spacing:2px;
+  opacity:.65;
+  margin-top:24px;
 }
 
-.bar {
-  height: 100%;
-  background: #ff3045;
-  transition: width .2s;
+.confetti{
+  position:fixed;
+  top:-15px;
+  width:8px;
+  height:12px;
+  pointer-events:none;
+  animation:fall 3s linear forwards;
+  z-index:5;
 }
 
-.hood {
-  width: 190px;
-  height: 190px;
-  filter: drop-shadow(0 0 20px #e00035);
-}
-
-.signature {
-  font-size: 11px;
-  letter-spacing: 2px;
-  opacity: .65;
-  margin-top: 24px;
-}
-
-/* КОНФЕТТИ */
-
-.confetti {
-  position: fixed;
-  top: -15px;
-  width: 8px;
-  height: 12px;
-  pointer-events: none;
-  animation: fall 3s linear forwards;
-  z-index: 5;
-}
-
-@keyframes fall {
-  to {
-    transform: translateY(110vh) rotate(720deg);
+@keyframes fall{
+  to{
+    transform:translateY(110vh)
+    rotate(720deg);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *:after {
-    animation: none !important;
-    transition: none !important;
+@media(prefers-reduced-motion:reduce){
+  *,*:after{
+    animation:none!important;
+    transition:none!important;
   }
 
-  .confetti {
-    display: none;
+  .confetti{
+    display:none;
   }
 }
 </style>
@@ -219,8 +198,7 @@ body.black main {
 
 <main id="app"></main>
 
-<audio
-  id="audio"
+<audio id="audio"
   src="./laugh.mp3"
   preload="auto"
   playsinline>
@@ -228,82 +206,84 @@ body.black main {
 
 <script>
 
-const app = document.querySelector('#app');
-const canvas = document.querySelector('#matrix');
-const ctx = canvas.getContext('2d');
-const audio = document.querySelector('#audio');
+const app=document.querySelector('#app');
+const canvas=document.querySelector('#matrix');
+const ctx=canvas.getContext('2d');
+const audio=document.querySelector('#audio');
 
-let q = 0;
+let q=0;
 let timer;
 let stream;
 let ac;
 let buffer;
 let loading;
 let source;
-let done = false;
-let busy = false;
+let done=false;
+let busy=false;
 
-const reduced = matchMedia(
+const reduced=matchMedia(
   '(prefers-reduced-motion: reduce)'
 ).matches;
 
-/* АУДИОСИСТЕМА */
+/* ЗВУК */
 
-function unlock() {
-  try {
-    const A = window.AudioContext ||
+function unlock(){
+
+  try{
+
+    const A=window.AudioContext ||
       window.webkitAudioContext;
 
-    if (!A) return;
+    if(!A)return;
 
     ac ||= new A();
 
-    ac.resume().catch(() => {});
+    ac.resume().catch(()=>{});
 
-    if (!buffer && !loading) {
+    if(!buffer&&!loading){
 
-      loading = fetch('./laugh.mp3')
+      loading=fetch('./laugh.mp3')
 
-        .then(r => {
-          if (!r.ok) throw Error();
+        .then(r=>{
+          if(!r.ok)throw Error();
           return r.arrayBuffer();
         })
 
-        .then(b => ac.decodeAudioData(b))
+        .then(b=>ac.decodeAudioData(b))
 
-        .then(b => buffer = b)
+        .then(b=>buffer=b)
 
-        .catch(() => {})
+        .catch(()=>{})
 
-        .finally(() => loading = null);
+        .finally(()=>loading=null);
     }
 
-  } catch(e) {}
+  }catch(e){}
 }
 
-function stopAudio() {
+function stopAudio(){
 
-  try {
+  try{
     source?.stop();
-  } catch(e) {}
+  }catch(e){}
 
-  source = null;
+  source=null;
 
   audio.pause();
-  audio.currentTime = 0;
+  audio.currentTime=0;
 }
 
-async function laugh() {
+async function laugh(){
 
   stopAudio();
 
-  try {
+  try{
 
-    if (ac?.state === 'running' && buffer) {
+    if(ac?.state==='running'&&buffer){
 
-      source = ac.createBufferSource();
+      source=ac.createBufferSource();
 
-      source.buffer = buffer;
+      source.buffer=buffer;
 
       source.connect(ac.destination);
 
@@ -314,12 +294,12 @@ async function laugh() {
 
     await audio.play();
 
-  } catch(e) {}
+  }catch(e){}
 }
 
 /* ВОПРОСЫ */
 
-const questions = [
+const questions=[
 
   [
     'Ты считаешь себя умным?',
@@ -358,27 +338,47 @@ const questions = [
 
 ];
 
-function stop() {
-  clearTimeout(timer);
-  clearInterval(stream);
+/* ВИБРАЦИЯ */
+
+function vibrate(pattern){
+
+  try{
+
+    if(!reduced&&navigator.vibrate){
+
+      navigator.vibrate(pattern);
+
+    }
+
+  }catch(e){}
 }
 
-/* ГЛАВНЫЙ ЭКРАН */
+function stop(){
 
-function home() {
+  clearTimeout(timer);
+  clearInterval(stream);
+
+  try{
+    navigator.vibrate?.(0);
+  }catch(e){}
+}
+
+/* НАЧАЛЬНЫЙ ЭКРАН */
+
+function home(){
 
   stop();
   stopAudio();
 
-  document.body.className = '';
+  document.body.className='';
 
-  q = 0;
-  done = false;
-  busy = false;
+  q=0;
+  done=false;
+  busy=false;
 
-  document.title = 'Тест личности';
+  document.title='Тест личности';
 
-  app.innerHTML = `
+  app.innerHTML=`
 
     <small>ТЕСТ ЛИЧНОСТИ</small>
 
@@ -386,29 +386,36 @@ function home() {
       Насколько хорошо ты знаешь себя?
     </h1>
 
-    <p>Ответь на 5 простых вопросов.</p>
+    <p>
+      Ответь на 5 простых вопросов.
+    </p>
 
     <button class="primary"
       onclick="unlock();question()">
       Начать тест
     </button>
 
-    <small>5 вопросов · Развлечение</small>
+    <small>
+      5 вопросов · Развлечение
+      с вымышленной сценой компьютерного сбоя
+    </small>
 
   `;
 }
 
-function question() {
+function question(){
 
-  busy = false;
+  busy=false;
 
-  app.innerHTML = `
+  app.innerHTML=`
 
-    <small>Вопрос ${q+1} из 5</small>
+    <small>
+      Вопрос ${q+1} из 5
+    </small>
 
     <h2>${questions[q][0]}</h2>
 
-    ${questions[q].slice(1).map(a => `
+    ${questions[q].slice(1).map(a=>`
 
       <button onclick="next()">
         ${a}
@@ -419,72 +426,80 @@ function question() {
   `;
 }
 
-function next() {
+function next(){
 
-  if (busy) return;
+  if(busy)return;
 
-  busy = true;
+  busy=true;
 
   unlock();
 
   q++;
 
-  if (q < 5) {
+  if(q<5){
+
     question();
-  } else {
+
+  }else{
+
     blackout();
+
   }
 }
 
-/* БУКВЫ, ЦИФРЫ И СИМВОЛЫ */
+/* ДВИЖУЩИЙСЯ КОД */
 
-const chars =
-  'ABCDEFGHIJKLMNOPQRSTUVWXYZ' +
-  'abcdefghijklmnopqrstuvwxyz' +
+const chars=
+  'ABCDEFGHIJKLMNOPQRSTUVWXYZ'+
+  'abcdefghijklmnopqrstuvwxyz'+
   '0123456789#$%&@<>[]{}:;+=/';
 
-function matrix() {
+function matrix(){
 
   clearInterval(stream);
 
-  const d = Math.min(devicePixelRatio || 1, 2);
-  const w = innerWidth;
-  const h = innerHeight;
+  const d=Math.min(devicePixelRatio||1,2);
 
-  canvas.width = w * d;
-  canvas.height = h * d;
+  const w=innerWidth;
+  const h=innerHeight;
 
-  ctx.setTransform(d, 0, 0, d, 0, 0);
+  canvas.width=w*d;
+  canvas.height=h*d;
 
-  ctx.fillStyle = '#020602';
+  ctx.setTransform(d,0,0,d,0,0);
 
-  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle='#020602';
 
-  ctx.font = '11px monospace';
+  ctx.fillRect(0,0,w,h);
 
-  function line(y) {
+  ctx.font='11px monospace';
 
-    let s = '';
+  function line(y){
 
-    for (let i = 0; i < Math.ceil(w/6.6); i++) {
+    let s='';
 
-      s += chars[
-        Math.random() * chars.length | 0
+    for(let i=0;i<Math.ceil(w/6.6);i++){
+
+      s+=chars[
+        Math.random()*chars.length|0
       ];
+
     }
 
-    ctx.fillStyle = '#00b83d';
+    ctx.fillStyle='#00b83d';
 
-    ctx.fillText(s, 0, y);
+    ctx.fillText(s,0,y);
   }
 
-  for (let y = 12; y < h; y += 13) {
+  for(let y=12;y<h;y+=13){
+
     line(y);
+
   }
 
-  if (!reduced) {
+  if(!reduced){
 
-    stream = setInterval(() => {
+    stream=setInterval(()=>{
 
       ctx.drawImage(
         canvas,
@@ -498,19 +513,19 @@ function matrix() {
         h-13
       );
 
-      ctx.fillStyle = '#020602';
+      ctx.fillStyle='#020602';
 
-      ctx.fillRect(0, h-13, w, 13);
+      ctx.fillRect(0,h-13,w,13);
 
       line(h-2);
 
-    }, 35);
+    },35);
   }
 }
 
-/* СИЛУЭТ В КАПЮШОНЕ */
+/* ХАКЕР */
 
-const hood = `
+const hood=`
 
 <svg class="hood"
   viewBox="0 0 200 200"
@@ -557,36 +572,38 @@ const hood = `
 
 `;
 
-const exit = `
+const exit=`
+
   <button onclick="early()">
     Завершить
   </button>
+
 `;
 
-const mark = `
-  <small>Художественная симуляция</small>
-`;
+const mark='';
 
-/* ЧЁРНЫЙ ЭКРАН */
+/* ЗАТУХАНИЕ */
 
-function blackout() {
+function blackout(){
 
-  document.body.className = 'dark black';
+  document.body.className='dark black';
 
-  app.innerHTML = mark + exit;
+  app.innerHTML=mark+exit;
 
-  timer = setTimeout(scan, 700);
+  timer=setTimeout(scan,700);
 }
 
-/* ERROR 404 */
+/* ЗАГРУЗКА */
 
-function scan() {
+function scan(){
 
-  document.body.className = 'dark';
+  document.body.className='dark';
 
   matrix();
 
-  app.innerHTML = `
+  vibrate([100,400,100,400,100]);
+
+  app.innerHTML=`
 
     ${mark}
 
@@ -594,7 +611,9 @@ function scan() {
 
     <h1>ERROR-404</h1>
 
-    <p>Обработка виртуальных данных</p>
+    <p>
+      Обработка виртуальных данных
+    </p>
 
     <div class="track">
 
@@ -608,32 +627,33 @@ function scan() {
 
   `;
 
-  let start = performance.now();
+  let start=performance.now();
 
-  function tick() {
+  function tick(){
 
-    if (done) return;
+    if(done)return;
 
-    let p = Math.min(
+    let p=Math.min(
       99,
       Math.floor(
-        (performance.now()-start)/55
+        (performance.now()-start)/80
       )
     );
 
     document.querySelector('#bar')
-      .style.width = p + '%';
+      .style.width=p+'%';
 
     document.querySelector('#percent')
-      .textContent = p + '%';
+      .textContent=p+'%';
 
-    if (p < 99) {
+    if(p<99){
 
-      timer = setTimeout(tick, 80);
+      timer=setTimeout(tick,80);
 
-    } else {
+    }else{
 
-      timer = setTimeout(choice, 500);
+      timer=setTimeout(choice,500);
+
     }
   }
 
@@ -642,9 +662,9 @@ function scan() {
 
 /* ВЫБОР */
 
-function choice() {
+function choice(){
 
-  app.innerHTML = `
+  app.innerHTML=`
 
     ${mark}
 
@@ -652,11 +672,13 @@ function choice() {
 
     <h1>ERROR-404</h1>
 
-    <p>Виртуальная операция завершена.</p>
+    <p>
+      Виртуальная операция завершена.
+    </p>
 
     <h3>Продолжить сценарий?</h3>
 
-    <button onclick="unlock();reveal()">
+    <button onclick="unlock();finalBlackout()">
       ДА
     </button>
 
@@ -668,24 +690,20 @@ function choice() {
 
   `;
 
-  timer = setTimeout(reveal, 8000);
+  timer=setTimeout(finalBlackout,8000);
 }
 
 /* А УЖЕ ПОЗДНО */
 
-function early() {
+function early(){
 
   clearTimeout(timer);
 
   unlock();
 
-  app.innerHTML = `
-
-    ${mark}
+  app.innerHTML=`
 
     <h1>А уже поздно 😱</h1>
-
-    <p>Шутка!</p>
 
     <button onclick="reveal()">
       Выйти сейчас
@@ -693,26 +711,47 @@ function early() {
 
   `;
 
-  timer = setTimeout(reveal, 850);
+  timer=setTimeout(finalBlackout,1000);
+}
+
+/* ДВЕ СЕКУНДЫ ТЕМНОТЫ */
+
+function finalBlackout(){
+
+  stop();
+
+  document.body.className='dark black';
+
+  app.innerHTML=`
+
+    <button onclick="reveal()">
+      Выйти сейчас
+    </button>
+
+  `;
+
+  timer=setTimeout(reveal,2000);
 }
 
 /* ФИНАЛ */
 
-function reveal() {
+function reveal(){
 
-  if (done) return;
+  if(done)return;
 
-  done = true;
+  done=true;
 
   stop();
 
-  document.body.className = '';
+  document.body.className='';
 
-  document.title = 'Попался!';
+  document.title='Попался!';
 
-  app.innerHTML = `
+  app.innerHTML=`
 
-    <div style="font-size:75px">🤣</div>
+    <div style="font-size:75px">
+      🤣
+    </div>
 
     <h1>ПОПАЛСЯ!</h1>
 
@@ -732,10 +771,6 @@ function reveal() {
       Пройти ещё раз
     </button>
 
-    <button onclick="unlock();laugh()">
-      Воспроизвести смех
-    </button>
-
     <div class="signature">
       kian_studia
     </div>
@@ -744,52 +779,54 @@ function reveal() {
 
   laugh();
 
-  if (!reduced) {
+  if(!reduced){
 
-    for (let i = 0; i < 90; i++) {
+    for(let i=0;i<90;i++){
 
-      let c = document.createElement('i');
+      let c=document.createElement('i');
 
-      c.className = 'confetti';
+      c.className='confetti';
 
-      c.style.left =
-        Math.random()*100 + 'vw';
+      c.style.left=
+        Math.random()*100+'vw';
 
-      c.style.background =
+      c.style.background=
         `hsl(${Math.random()*360},90%,60%)`;
 
-      c.style.animationDelay =
-        Math.random()*.6 + 's';
+      c.style.animationDelay=
+        Math.random()*.6+'s';
 
       document.body.append(c);
 
-      setTimeout(() => c.remove(), 4000);
+      setTimeout(()=>c.remove(),4000);
+
     }
   }
 }
 
 /* ПОДЕЛИТЬСЯ */
 
-async function share() {
+async function share(){
 
-  let url =
-    location.origin + location.pathname;
+  let url=
+    location.origin+location.pathname;
 
-  try {
+  try{
 
-    if (navigator.share) {
+    if(navigator.share){
 
       await navigator.share({
-        title: 'Тест личности',
+        title:'Тест личности',
         url
       });
 
-    } else {
+    }else{
 
       await navigator.clipboard.writeText(url);
+
     }
 
-  } catch(e) {}
+  }catch(e){}
 }
 
 home();
